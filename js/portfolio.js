@@ -1,6 +1,6 @@
 /**
  * PORTFOLIO - Cinematic Ecosystem
- * GSAP animations, section navigation, cursor tracking
+ * Responsive navigation, accessible modal trays, and interactive sub-apps
  */
 
 if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
@@ -8,36 +8,35 @@ if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
 }
 
 // ============================================
-// CONFIG
+// CONFIG & INLINE SVG ICONS (ZERO MISSING GLYPHS)
 // ============================================
 const EASE = {
-    out: "expo.out",
-    inOut: "power4.inOut",
-    elastic: "elastic.out(1, 0.4)"
+    out: 'expo.out',
+    inOut: 'power4.inOut'
 };
 
 const SECTIONS = ['home', 'about', 'projects', 'education', 'contact'];
 const SECTION_NAMES = ['Home', 'About', 'Projects', 'Education', 'Contact'];
+
+const ICON_STAR = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>';
+const ICON_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+const ICON_PAUSE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
 
 // ============================================
 // STATE
 // ============================================
 const state = {
     currentSection: 0,
-    mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 },
-    isAnimating: false
+    scrollSpyLockUntil: 0,
+    lastTrayTrigger: null,
+    lastLightboxTrigger: null
 };
 
-// ============================================
-// DOM
-// ============================================
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
-
 const DOM = {};
 
 function cacheDom() {
-    DOM.intro = $('.intro');
     DOM.app = $('.app');
     DOM.cursor = $('.cursor');
     DOM.cursorLabel = $('.cursor-label');
@@ -45,10 +44,9 @@ function cacheDom() {
     DOM.dock = $('.dock');
     DOM.dockItems = $$('.dock-item');
     DOM.sections = $$('.section');
-    DOM.logo = $('.logo');
-    DOM.tagline = $('.header-tagline');
     DOM.navIsland = $('#nav-island');
     DOM.islandScrim = $('#island-scrim');
+    DOM.islandExpanded = $('#island-expanded');
     DOM.islandTrigger = $('#island-trigger');
     DOM.islandCloseBtn = $('#island-close-btn');
     DOM.islandItems = $$('.island-item');
@@ -58,172 +56,295 @@ function cacheDom() {
     DOM.islandTag = $('.island-tag');
 }
 
-// ============================================
-// INIT
-// ============================================
 function isTouchDevice() {
     return window.matchMedia('(hover: none), (pointer: coarse)').matches;
 }
 
+// ============================================
+// INIT
+// ============================================
 document.addEventListener('DOMContentLoaded', () => {
     cacheDom();
     initCursor();
     initParallax();
     initNavigation();
+    initIslandNav();
     initScrollSpy();
     initTouch();
     initTrays();
     initMusicOS();
     initVisualGallery();
     initCarPredictor();
+    initCertificates();
     initTelemetry();
     startClock();
-    runIntro();
 });
 
 // ============================================
-// INTRO SEQUENCE
-// ============================================
-let introTl = null;
-let introDone = false;
-
-function skipIntro() {
-    introDone = true;
-    if (introTl) {
-        introTl.kill();
-        introTl = null;
-    }
-    if (DOM.intro) DOM.intro.style.display = 'none';
-    if (DOM.app) DOM.app.classList.add('ready');
-
-    // Reveal header and dock immediately with pure JS
-    if (DOM.logo) DOM.logo.style.opacity = '1';
-    if (DOM.tagline) DOM.tagline.style.opacity = '1';
-    if (DOM.dock) DOM.dock.style.opacity = '1';
-    document.querySelectorAll('.dock-item').forEach(el => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-    });
-
-    if (typeof gsap !== 'undefined') {
-        if (DOM.logo) gsap.set(DOM.logo, { y: 0, opacity: 1 });
-        if (DOM.tagline) gsap.set(DOM.tagline, { y: 0, opacity: 1 });
-        if (DOM.dock) gsap.set(DOM.dock, { opacity: 1 });
-        gsap.set('.dock-item', { x: 0, opacity: 1 });
-    }
-
-    // Only showSection(0) if no other section has been activated
-    if (state.currentSection === 0) {
-        showSection(0);
-    }
-}
-
-function runIntro() {
-    skipIntro();
-}
-
-function showApp() {
-    introDone = true;
-    if (introTl) {
-        introTl.kill();
-        introTl = null;
-    }
-    if (DOM.intro) DOM.intro.style.display = 'none';
-    if (DOM.app) DOM.app.classList.add('ready');
-
-    const tl = gsap.timeline();
-
-    // Header elements
-    tl.to([DOM.logo, DOM.tagline], {
-        y: 0,
-        opacity: 1,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: EASE.out
-    });
-
-    // Dock
-    tl.to(DOM.dock, {
-        opacity: 1,
-        duration: 0.7,
-        ease: EASE.out
-    }, '-=0.5');
-
-    // Dock items stagger
-    tl.fromTo('.dock-item',
-        { x: 20, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: EASE.out },
-        '-=0.5'
-    );
-
-    // Only show first section if user hasn't already navigated to another section
-    if (state.currentSection === 0) {
-        showSection(0);
-    }
-
-    // Ensure dock is visible immediately on mobile
-    if (isTouchDevice() && DOM.dock) {
-        DOM.dock.style.opacity = '1';
-    }
-}
-
-// ============================================
-// SECTION NAVIGATION
+// SECTION NAVIGATION & SCROLL SPY
 // ============================================
 function initNavigation() {
-    // Dock items click
+    // Floating right-side nav rail
     DOM.dockItems.forEach((item, i) => {
         item.addEventListener('click', e => {
             e.preventDefault();
-            goToSection(i);
+            const targetIdx = parseInt(item.getAttribute('data-nav-target'), 10);
+            goToSection(Number.isNaN(targetIdx) ? i : targetIdx);
         });
     });
 
-    // Keyboard navigation (Arrow keys for smooth section jumps, Esc for trays)
+    // Hero CTAs & scroll cue (excluding dock items to avoid duplicate binding)
+    document.querySelectorAll('[data-nav-target]').forEach(btn => {
+        if (btn.classList.contains('dock-item')) return;
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            const idx = parseInt(btn.getAttribute('data-nav-target'), 10);
+            if (!Number.isNaN(idx)) goToSection(idx);
+        });
+    });
+
+    // Copy-to-clipboard buttons in Contact
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const text = btn.getAttribute('data-copy');
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(`Copied: ${text}`))
+                    .catch(() => showToast(`Value: ${text}`));
+            } else {
+                showToast(`Value: ${text}`);
+            }
+        });
+    });
+
+    // Global keyboard handler (single Esc source of truth)
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+            const lb = document.getElementById('lightbox');
+            if (lb && lb.classList.contains('active')) {
+                e.preventDefault();
+                closeLightbox();
+                return;
+            }
             const activeTray = document.querySelector('.tray-overlay.active');
-            if (activeTray) closeTray(activeTray.id);
-            closeLightbox();
+            if (activeTray) {
+                e.preventDefault();
+                closeTray(activeTray.id);
+                return;
+            }
+            if (DOM.navIsland && DOM.navIsland.classList.contains('expanded')) {
+                e.preventDefault();
+                toggleIsland(false);
+                if (DOM.islandTrigger) DOM.islandTrigger.focus();
+            }
+            return;
         }
-        if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+
+        // Ignore Arrow/Page navigation while modal/lightbox open or interacting with form inputs
+        if (document.querySelector('.tray-overlay.active, .lightbox-modal.active')) return;
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        if (e.key === 'PageDown') {
             if (state.currentSection < SECTIONS.length - 1) {
+                e.preventDefault();
                 goToSection(state.currentSection + 1);
             }
-        } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        } else if (e.key === 'PageUp') {
             if (state.currentSection > 0) {
+                e.preventDefault();
                 goToSection(state.currentSection - 1);
             }
         }
     });
 
-    // Quick action CTA links with data-nav-target (Hero buttons, Bouncing Scroll Cue)
-    document.querySelectorAll('[data-nav-target]').forEach(btn => {
-        btn.addEventListener('click', e => {
-            e.preventDefault();
-            const idx = parseInt(btn.getAttribute('data-nav-target'), 10);
-            if (!isNaN(idx)) goToSection(idx);
-        });
-    });
-
-    // Copy-to-clipboard on contact cards
-    document.querySelectorAll('[data-copy]').forEach(card => {
-        card.addEventListener('click', e => {
-            const text = card.getAttribute('data-copy');
-            if (!text) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast(`Copied: ${text}`);
-                }).catch(() => {});
-            } else {
-                showToast(`Copied: ${text}`);
-            }
-        });
-    });
-
     updateDockActive();
 }
 
+function goToSection(index) {
+    if (index < 0 || index >= SECTIONS.length) return;
+
+    state.scrollSpyLockUntil = Date.now() + 750;
+    state.currentSection = index;
+    updateDockActive();
+
+    if (DOM.navIsland && DOM.navIsland.classList.contains('expanded')) {
+        toggleIsland(false);
+    }
+
+    const targetSec = DOM.sections[index];
+    if (targetSec) {
+        const headerOffset = window.innerWidth <= 640 ? 68 : 78;
+        const targetTop = Math.max(0, targetSec.getBoundingClientRect().top + window.scrollY - headerOffset);
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    }
+}
+
+function updateDockActive() {
+    DOM.dockItems.forEach((item, i) => {
+        const isActive = i === state.currentSection;
+        item.classList.toggle('active', isActive);
+        if (isActive) {
+            item.setAttribute('aria-current', 'true');
+        } else {
+            item.removeAttribute('aria-current');
+        }
+    });
+    updateIslandState();
+}
+
+function initScrollSpy() {
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (Date.now() < state.scrollSpyLockUntil) return;
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id.replace('section-', '');
+                    const idx = SECTIONS.indexOf(id);
+                    if (idx !== -1 && idx !== state.currentSection) {
+                        state.currentSection = idx;
+                        updateDockActive();
+                    }
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '-22% 0px -45% 0px',
+            threshold: [0.1, 0.35]
+        });
+
+        DOM.sections.forEach(sec => observer.observe(sec));
+    }
+
+    let scrollTimer = null;
+    window.addEventListener('scroll', () => {
+        if (scrollTimer) return;
+        scrollTimer = setTimeout(() => {
+            scrollTimer = null;
+            if (Date.now() < state.scrollSpyLockUntil) return;
+
+            const scrollY = window.scrollY || window.pageYOffset;
+            const windowH = window.innerHeight;
+            const docH = document.documentElement.scrollHeight;
+
+            if (scrollY + windowH >= docH - 24) {
+                if (state.currentSection !== SECTIONS.length - 1) {
+                    state.currentSection = SECTIONS.length - 1;
+                    updateDockActive();
+                }
+                return;
+            }
+
+            let currentIdx = 0;
+            DOM.sections.forEach((sec, idx) => {
+                if (scrollY + windowH * 0.35 >= sec.offsetTop) {
+                    currentIdx = idx;
+                }
+            });
+
+            if (currentIdx !== state.currentSection) {
+                state.currentSection = currentIdx;
+                updateDockActive();
+            }
+        }, 60);
+    }, { passive: true });
+}
+
+// ============================================
+// DYNAMIC ISLAND MOBILE NAVIGATION
+// ============================================
+function initIslandNav() {
+    if (!DOM.navIsland) return;
+
+    if (DOM.islandTrigger) {
+        DOM.islandTrigger.addEventListener('click', () => toggleIsland());
+    }
+
+    if (DOM.islandCloseBtn) {
+        DOM.islandCloseBtn.addEventListener('click', () => {
+            toggleIsland(false);
+            if (DOM.islandTrigger) DOM.islandTrigger.focus();
+        });
+    }
+
+    if (DOM.islandScrim) {
+        DOM.islandScrim.addEventListener('click', () => toggleIsland(false));
+    }
+
+    if (DOM.islandPrev) {
+        DOM.islandPrev.addEventListener('click', () => {
+            if (state.currentSection > 0) goToSection(state.currentSection - 1);
+        });
+    }
+
+    if (DOM.islandNext) {
+        DOM.islandNext.addEventListener('click', () => {
+            if (state.currentSection < SECTIONS.length - 1) goToSection(state.currentSection + 1);
+        });
+    }
+
+    DOM.islandItems.forEach((item, i) => {
+        item.addEventListener('click', () => {
+            const idx = parseInt(item.getAttribute('data-index'), 10);
+            goToSection(Number.isNaN(idx) ? i : idx);
+        });
+    });
+
+    updateIslandState();
+}
+
+function toggleIsland(forceState) {
+    if (!DOM.navIsland) return;
+    const isExpanded = DOM.navIsland.classList.contains('expanded');
+    const willExpand = typeof forceState === 'boolean' ? forceState : !isExpanded;
+
+    if (willExpand) {
+        DOM.navIsland.classList.add('expanded');
+        if (DOM.islandScrim) DOM.islandScrim.classList.add('visible');
+        if (DOM.islandExpanded) {
+            DOM.islandExpanded.setAttribute('aria-hidden', 'false');
+            DOM.islandExpanded.inert = false;
+            DOM.islandExpanded.removeAttribute('inert');
+        }
+        if (DOM.islandTrigger) DOM.islandTrigger.setAttribute('aria-expanded', 'true');
+    } else {
+        DOM.navIsland.classList.remove('expanded');
+        if (DOM.islandScrim) DOM.islandScrim.classList.remove('visible');
+        if (DOM.islandExpanded) {
+            DOM.islandExpanded.setAttribute('aria-hidden', 'true');
+            DOM.islandExpanded.inert = true;
+        }
+        if (DOM.islandTrigger) DOM.islandTrigger.setAttribute('aria-expanded', 'false');
+    }
+}
+
+function updateIslandState() {
+    const curIdx = state.currentSection;
+    const n = String(curIdx + 1).padStart(2, '0');
+    const total = String(SECTIONS.length).padStart(2, '0');
+    const name = SECTION_NAMES[curIdx] || 'Home';
+
+    if (DOM.islandCount) DOM.islandCount.textContent = `${n} — ${total}`;
+    if (DOM.islandTag) DOM.islandTag.textContent = name;
+
+    DOM.islandItems.forEach((item, i) => {
+        item.classList.toggle('active', i === curIdx);
+    });
+
+    if (DOM.islandPrev) {
+        DOM.islandPrev.disabled = curIdx === 0;
+    }
+    if (DOM.islandNext) {
+        DOM.islandNext.disabled = curIdx === SECTIONS.length - 1;
+    }
+}
+
+// ============================================
+// CLOCK & TOAST
+// ============================================
 function startClock() {
     const el = document.getElementById('header-clock');
     if (!el) return;
@@ -242,6 +363,8 @@ function showToast(msg) {
         toast = document.createElement('div');
         toast.id = 'glass-toast';
         toast.className = 'glass-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
     }
     toast.textContent = msg;
@@ -252,183 +375,55 @@ function showToast(msg) {
     }, 2200);
 }
 
-// Single continuous vertical scroll navigation
-function goToSection(index) {
-    if (index < 0 || index >= SECTIONS.length) return;
-
-    if (!introDone) {
-        skipIntro();
-    }
-
-    const targetSec = DOM.sections[index];
-    if (targetSec) {
-        targetSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    state.currentSection = index;
-    updateDockActive();
-}
-
-function showSection(index) {
-    state.currentSection = index;
-    updateDockActive();
-}
-
-// ScrollSpy: Real-time dock tab tracking as user scrolls down the page
-function initScrollSpy() {
-    if ('IntersectionObserver' in window) {
-        const observerOptions = {
-            root: null,
-            rootMargin: '-20% 0px -40% 0px',
-            threshold: [0.1, 0.3, 0.6]
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id.replace('section-', '');
-                    const idx = SECTIONS.indexOf(id);
-                    if (idx !== -1) {
-                        state.currentSection = idx;
-                        updateDockActive();
-                    }
-                }
-            });
-        }, observerOptions);
-
-        DOM.sections.forEach(sec => observer.observe(sec));
-    }
-
-    // Supplementary scroll listener for rapid scroll gestures
-    let scrollTimer = null;
-    window.addEventListener('scroll', () => {
-        if (scrollTimer) return;
-        scrollTimer = setTimeout(() => {
-            scrollTimer = null;
-            const scrollY = window.scrollY || window.pageYOffset;
-            const windowH = window.innerHeight;
-            let currentIdx = 0;
-            DOM.sections.forEach((sec, idx) => {
-                const offsetTop = sec.offsetTop;
-                if (scrollY + windowH * 0.35 >= offsetTop) {
-                    currentIdx = idx;
-                }
-            });
-            if (currentIdx !== state.currentSection) {
-                state.currentSection = currentIdx;
-                updateDockActive();
-            }
-        }, 50);
-    }, { passive: true });
-}
-
-
 // ============================================
-// DYNAMIC ISLAND CONTROLS
-// ============================================
-function toggleIsland(forceState) {
-    if (!DOM.navIsland) return;
-    const isExpanded = DOM.navIsland.classList.contains('expanded');
-    const willExpand = typeof forceState === 'boolean' ? forceState : !isExpanded;
-
-    if (willExpand) {
-        DOM.navIsland.classList.add('expanded');
-        if (DOM.islandScrim) DOM.islandScrim.classList.add('visible');
-        if (DOM.islandTrigger) DOM.islandTrigger.setAttribute('aria-expanded', 'true');
-        if (DOM.islandItems && DOM.islandItems.length) {
-            gsap.fromTo(DOM.islandItems,
-                { opacity: 0, x: -8 },
-                { opacity: 1, x: 0, duration: 0.25, stagger: 0.03, ease: 'expo.out' }
-            );
-        }
-    } else {
-        DOM.navIsland.classList.remove('expanded');
-        if (DOM.islandScrim) DOM.islandScrim.classList.remove('visible');
-        if (DOM.islandTrigger) DOM.islandTrigger.setAttribute('aria-expanded', 'false');
-    }
-}
-
-function updateIslandState() {
-    const curIdx = state.currentSection;
-    const n = String(curIdx + 1).padStart(2, '0');
-    const total = String(SECTIONS.length).padStart(2, '0');
-    const name = SECTION_NAMES[curIdx] || 'Home';
-
-    if (DOM.islandCount) DOM.islandCount.textContent = `${n} — ${total}`;
-    if (DOM.islandTag) DOM.islandTag.textContent = name;
-
-    if (DOM.islandItems && DOM.islandItems.length) {
-        DOM.islandItems.forEach((item, i) => {
-            item.classList.toggle('active', i === curIdx);
-        });
-    }
-
-    if (DOM.islandPrev) {
-        DOM.islandPrev.style.opacity = curIdx === 0 ? '0.35' : '1';
-        DOM.islandPrev.style.pointerEvents = curIdx === 0 ? 'none' : 'auto';
-    }
-    if (DOM.islandNext) {
-        DOM.islandNext.style.opacity = curIdx === SECTIONS.length - 1 ? '0.35' : '1';
-        DOM.islandNext.style.pointerEvents = curIdx === SECTIONS.length - 1 ? 'none' : 'auto';
-    }
-}
-
-function updateDockActive() {
-    DOM.dockItems.forEach((item, i) => {
-        item.classList.toggle('active', i === state.currentSection);
-    });
-    updateIslandState();
-}
-
-// ============================================
-// HARDWARE-ACCELERATED CURSOR (PERFECT SUB-PIXEL CENTERING)
+// CURSOR & PARALLAX (ACTIVE ONLY WHEN MOVING)
 // ============================================
 function initCursor() {
-    if (isTouchDevice()) return;
+    if (isTouchDevice() || !DOM.cursor) return;
 
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
+    let idleTimer = null;
 
     const setCursor = (x, y) => {
-        if (DOM.cursor) {
-            DOM.cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+        DOM.cursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+        if (!DOM.cursor.classList.contains('visible')) {
+            DOM.cursor.classList.add('visible');
         }
-        if (DOM.cursorLabel) {
-            DOM.cursorLabel.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, 30px)`;
-        }
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+            DOM.cursor.classList.remove('visible', 'link');
+        }, 1200);
     };
 
-    setCursor(targetX, targetY);
-
     window.addEventListener('mousemove', e => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        setCursor(targetX, targetY);
+        setCursor(e.clientX, e.clientY);
     }, { passive: true });
 
-    // High-performance event delegation for hover states
+    window.addEventListener('mousedown', () => {
+        DOM.cursor.classList.remove('visible');
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+        clearTimeout(idleTimer);
+        DOM.cursor.classList.remove('visible', 'link');
+    });
+
     document.addEventListener('mouseover', e => {
-        const link = e.target.closest('a, button, .project-card, .contact-card, .dock-item, .hero-cta-btn, .hero-scroll-cue, .stat-pill, .skill-list li, [data-open-tray], [data-nav-target]');
-        if (link && DOM.cursor) {
-            DOM.cursor.classList.add('link');
-        } else if (DOM.cursor) {
-            DOM.cursor.classList.remove('link');
-        }
+        if (!(e.target instanceof Element)) return;
+        const interactive = e.target.closest('a, button, .project-card, .contact-card, .dock-item, .hero-cta-btn, .scroll-cue-link, .stat-pill, [data-open-tray], [data-nav-target], .artifact-card');
+        DOM.cursor.classList.toggle('link', Boolean(interactive));
     });
 }
 
-// ============================================
-// PARALLAX (THROTTLED FOR ZERO CPU WASTE)
-// ============================================
 function initParallax() {
     if (isTouchDevice()) return;
 
     let pActive = false;
-    let px = 0, py = 0;
+    let px = 0;
+    let py = 0;
 
     window.addEventListener('mousemove', e => {
-        px = (e.clientX / window.innerWidth - 0.5) * 20;
-        py = (e.clientY / window.innerHeight - 0.5) * 20;
+        px = (e.clientX / window.innerWidth - 0.5) * 18;
+        py = (e.clientY / window.innerHeight - 0.5) * 18;
 
         if (!pActive) {
             pActive = true;
@@ -447,67 +442,34 @@ function initParallax() {
 }
 
 // ============================================
-// TOUCH / SWIPE
+// TOUCH / SWIPE (SAFE INSIDE MODALS & SLIDERS)
 // ============================================
 function initTouch() {
     if (!isTouchDevice()) return;
 
-    // Subtle device orientation tilt on mobile (if supported)
-    if (typeof DeviceOrientationEvent !== 'undefined') {
-        window.addEventListener('deviceorientation', e => {
-            const x = (e.gamma || 0) * 0.3; // -90 to 90
-            const y = (e.beta || 0) * 0.15; // -180 to 180
-            gsap.to(DOM.heroBg, { x: x, y: y, duration: 1.5, ease: 'power2.out' });
-            gsap.to('.brand-letter', { x: x * -0.25, y: y * -0.25, duration: 1.5, ease: 'power2.out' });
-        }, { passive: true });
-    }
-
-    // Touch feedback on dock items & interactive elements
-    DOM.dockItems.forEach(item => {
-        item.style.touchAction = 'manipulation';
-        item.addEventListener('touchstart', () => {
-            gsap.to(item, { scale: 0.92, duration: 0.1 });
-        }, { passive: true });
-        item.addEventListener('touchend', () => {
-            gsap.to(item, { scale: 1, duration: 0.25, ease: 'power2.out' });
-        }, { passive: true });
-        item.addEventListener('touchcancel', () => {
-            gsap.to(item, { scale: 1, duration: 0.2 });
-        }, { passive: true });
-    });
-
-    $$('.island-arrow, .island-trigger, .island-item, .project-card, .contact-card').forEach(el => {
-        el.style.touchAction = 'manipulation';
-        el.addEventListener('touchstart', () => {
-            gsap.to(el, { scale: 0.96, duration: 0.1 });
-        }, { passive: true });
-        el.addEventListener('touchend', () => {
-            gsap.to(el, { scale: 1, duration: 0.25, ease: 'power2.out' });
-        }, { passive: true });
-        el.addEventListener('touchcancel', () => {
-            gsap.to(el, { scale: 1, duration: 0.2 });
-        }, { passive: true });
-    });
-
-    // Swipe to change sections (prevent accidental swipes when scrolling vertically)
     let touchStartX = 0;
     let touchStartY = 0;
     let touchStartTime = 0;
+    let ignoreSwipe = false;
 
     document.addEventListener('touchstart', e => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
         touchStartTime = Date.now();
+        ignoreSwipe = Boolean(
+            document.querySelector('.tray-overlay.active, .lightbox-modal.active') ||
+            (e.target instanceof Element && e.target.closest('input[type="range"], .gallery-tabs-bar, .music-sidebar, .chips-row'))
+        );
     }, { passive: true });
 
     document.addEventListener('touchend', e => {
+        if (ignoreSwipe) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
         const dt = Date.now() - touchStartTime;
 
-        // Clean horizontal flick gesture:
-        // Must be horizontal (dy < 65px), clear horizontal motion (dx > 50px), and faster than 500ms
-        if (Math.abs(dy) < 65 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && dt < 500) {
+        if (Math.abs(dy) < 60 && Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 450) {
             if (dx < 0 && state.currentSection < SECTIONS.length - 1) {
                 goToSection(state.currentSection + 1);
             } else if (dx > 0 && state.currentSection > 0) {
@@ -518,43 +480,43 @@ function initTouch() {
 }
 
 // ============================================
-// INTERACTIVE ENGINES & ARCHIVES DATA
+// ARCHIVES & SUB-APP DATA
 // ============================================
 const CLOUDINARY_PHOTOS = {
     nature: [
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469979/vashaya_portfolio/6.jpg", title: "Forest Study I", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469982/vashaya_portfolio/7.jpg", title: "Alpine Canopy", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469984/vashaya_portfolio/8.jpg", title: "Earth Texture", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469985/vashaya_portfolio/9.jpg", title: "Prismatic Flora", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469921/vashaya_portfolio/10.jpg", title: "Mountain Spine", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469928/vashaya_portfolio/11.jpg", title: "Highland Light", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469952/vashaya_portfolio/22.jpg", title: "Verdant Mist", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469954/vashaya_portfolio/23.jpg", title: "Botanical Specimen", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469955/vashaya_portfolio/24.jpg", title: "Sunbeam Veil", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469956/vashaya_portfolio/25.jpg", title: "Wild Horizon", tag: "Nature" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469964/vashaya_portfolio/29.jpg", title: "Root Architecture", tag: "Nature" }
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469979/vashaya_portfolio/6.jpg', title: 'Forest Study I', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469982/vashaya_portfolio/7.jpg', title: 'Highland Mist & Tea', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469984/vashaya_portfolio/8.jpg', title: 'Earth Texture', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469985/vashaya_portfolio/9.jpg', title: 'Prismatic Flora', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469921/vashaya_portfolio/10.jpg', title: 'Granite & Foliage', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469928/vashaya_portfolio/11.jpg', title: 'Highland Light', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469952/vashaya_portfolio/22.jpg', title: 'Verdant Mist', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469954/vashaya_portfolio/23.jpg', title: 'Misty Pass', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469955/vashaya_portfolio/24.jpg', title: 'Sunbeam Veil', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469956/vashaya_portfolio/25.jpg', title: 'Wild Horizon', tag: 'Nature' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469964/vashaya_portfolio/29.jpg', title: 'Root Architecture', tag: 'Nature' }
     ],
     night: [
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469940/vashaya_portfolio/17.jpg", title: "Obsidian Dusk", tag: "Night" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469933/vashaya_portfolio/14.jpg", title: "Nocturne Spectrum", tag: "Night" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469943/vashaya_portfolio/19.jpg", title: "Midnight Solitude", tag: "Night" }
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469940/vashaya_portfolio/17.jpg', title: 'Obsidian Dusk', tag: 'Night' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469933/vashaya_portfolio/14.jpg', title: 'Nocturne Spectrum', tag: 'Night' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469943/vashaya_portfolio/19.jpg', title: 'Midnight Solitude', tag: 'Night' }
     ],
     landscape: [
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469933/vashaya_portfolio/14.jpg", title: "Vast Plains", tag: "Landscape" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469943/vashaya_portfolio/19.jpg", title: "Valley Shadow", tag: "Landscape" }
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469933/vashaya_portfolio/14.jpg', title: 'Vast Plains', tag: 'Landscape' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469943/vashaya_portfolio/19.jpg', title: 'Valley Shadow', tag: 'Landscape' }
     ],
     eclectic: [
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469930/vashaya_portfolio/12.jpg", title: "Chromatic Study", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469935/vashaya_portfolio/15.jpg", title: "Geometric Shadow", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469941/vashaya_portfolio/18.jpg", title: "Prismatic Lens", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469949/vashaya_portfolio/20.jpg", title: "Subsurface Flare", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469938/vashaya_portfolio/16.jpg", title: "Abstract Rhythm", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469950/vashaya_portfolio/21.jpg", title: "Analog Grain", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469958/vashaya_portfolio/26.jpg", title: "Surface Dispersion", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469960/vashaya_portfolio/27.jpg", title: "Reflective Glass", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469961/vashaya_portfolio/28.jpg", title: "Edge Contrast", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469969/vashaya_portfolio/30.jpg", title: "Negative Space", tag: "Eclectic" },
-        { url: "https://res.cloudinary.com/kymqk229/image/upload/v1794469970/vashaya_portfolio/31.jpg", title: "Final Exposure", tag: "Eclectic" }
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469930/vashaya_portfolio/12.jpg', title: 'Chromatic Study', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469935/vashaya_portfolio/15.jpg', title: 'Geometric Shadow', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469941/vashaya_portfolio/18.jpg', title: 'Prismatic Lens', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469949/vashaya_portfolio/20.jpg', title: 'Subsurface Flare', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469938/vashaya_portfolio/16.jpg', title: 'Abstract Rhythm', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469950/vashaya_portfolio/21.jpg', title: 'Analog Grain', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469958/vashaya_portfolio/26.jpg', title: 'Surface Dispersion', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469960/vashaya_portfolio/27.jpg', title: 'Reflective Glass', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469961/vashaya_portfolio/28.jpg', title: 'Edge Contrast', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469969/vashaya_portfolio/30.jpg', title: 'Negative Space', tag: 'Eclectic' },
+        { url: 'https://res.cloudinary.com/kymqk229/image/upload/v1794469970/vashaya_portfolio/31.jpg', title: 'Final Exposure', tag: 'Eclectic' }
     ]
 };
 
@@ -563,9 +525,8 @@ const MUSIC_PLAYLISTS = [
         id: 'global-50',
         title: 'Top 50 · Global',
         tag: 'HIGH VELOCITY',
-        desc: "Realtime pulse of global electronic rhythms and synthesized melodies.",
-        cover: "https://picsum.photos/300/300?random=11",
-        bpm: 128,
+        desc: 'Realtime pulse of global electronic rhythms and synthesized melodies.',
+        cover: 'https://picsum.photos/300/300?random=11',
         songs: [
             { title: 'Liquid Frequency', artist: 'Vansh Khanna', duration: '3:12' },
             { title: 'Global Hit Simulation', artist: 'The Algorithm', duration: '2:50' },
@@ -577,8 +538,7 @@ const MUSIC_PLAYLISTS = [
         title: 'Study & Flow State',
         tag: 'DEEP WORK',
         desc: 'Neutral-tone ambient textures calibrated for deep intellectual work.',
-        cover: "https://picsum.photos/300/300?random=12",
-        bpm: 96,
+        cover: 'https://picsum.photos/300/300?random=12',
         songs: [
             { title: 'Deep Work Loop', artist: 'Focus Engine', duration: '3:42' },
             { title: 'Neural Flow', artist: 'Brainwave State', duration: '4:05' },
@@ -590,8 +550,7 @@ const MUSIC_PLAYLISTS = [
         title: 'Throwback Haze',
         tag: 'ANALOG WARMTH',
         desc: 'Analog nostalgia for late-night engineering and architecture sessions.',
-        cover: "https://picsum.photos/300/300?random=13",
-        bpm: 116,
+        cover: 'https://picsum.photos/300/300?random=13',
         songs: [
             { title: '90s Synth Odyssey', artist: 'The Vintage Boys', duration: '4:15' },
             { title: 'Cassette Tape Reverb', artist: 'Tape Deck Co.', duration: '3:30' }
@@ -602,8 +561,7 @@ const MUSIC_PLAYLISTS = [
         title: 'Voltage Run',
         tag: 'PEAK VELOCITY',
         desc: 'Overdriven electronic pulse for high-intensity problem solving.',
-        cover: "https://picsum.photos/300/300?random=14",
-        bpm: 142,
+        cover: 'https://picsum.photos/300/300?random=14',
         songs: [
             { title: 'Electric Rush', artist: 'Bass Blaster', duration: '3:05' },
             { title: 'Overdrive Pulse', artist: 'Circuit Breaker', duration: '2:48' }
@@ -622,14 +580,25 @@ const subAppState = {
 };
 
 // ============================================
-// TRAY OPEN / CLOSE ENGINE
+// ACCESSIBLE TRAY OPEN / CLOSE ENGINE
 // ============================================
 function initTrays() {
     $$('[data-open-tray]').forEach(btn => {
         btn.addEventListener('click', e => {
             e.preventDefault();
+            e.stopPropagation();
             const trayId = btn.getAttribute('data-open-tray');
-            openTray(trayId);
+            openTray(trayId, btn);
+        });
+    });
+
+    // Allow clicking anywhere on an interactive project card surface
+    $$('[data-card-tray]').forEach(card => {
+        card.addEventListener('click', e => {
+            if (e.target instanceof Element && e.target.closest('a, button')) return;
+            const trayId = card.getAttribute('data-card-tray');
+            const trigger = card.querySelector('[data-open-tray]') || card;
+            openTray(trayId, trigger);
         });
     });
 
@@ -641,62 +610,127 @@ function initTrays() {
         });
     });
 
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            const activeTray = $('.tray-overlay.active');
-            if (activeTray) closeTray(activeTray.id);
-            closeLightbox();
+    // Guarantee initial closed trays cannot receive focus
+    $$('.tray-overlay').forEach(tray => {
+        if (!tray.classList.contains('active')) {
+            tray.setAttribute('aria-hidden', 'true');
+            tray.inert = true;
+            tray.style.display = 'none';
         }
     });
 }
 
-function openTray(id) {
+function openTray(id, triggerEl) {
     const tray = document.getElementById(id);
     if (!tray) return;
-    tray.classList.add('active');
+
+    // Close any already-active tray silently first
+    document.querySelectorAll('.tray-overlay.active').forEach(openEl => {
+        if (openEl.id !== id) {
+            openEl.classList.remove('active');
+            openEl.setAttribute('aria-hidden', 'true');
+            openEl.inert = true;
+            openEl.style.display = 'none';
+        }
+    });
+
+    state.lastTrayTrigger = triggerEl || document.activeElement;
+    delete tray.dataset.closing;
+
+    tray.style.display = 'flex';
+    tray.inert = false;
+    tray.removeAttribute('inert');
     tray.setAttribute('aria-hidden', 'false');
+    // Force layout flush before adding active so transition/animation is clean
+    void tray.offsetWidth;
+    tray.classList.add('active');
+
     document.body.style.overflow = 'hidden';
     if (DOM.app) DOM.app.classList.add('modal-open');
 
+    if (id === 'tray-system') {
+        updateTelemetryValues();
+    }
+
+    if (id === 'tray-certificates') {
+        const trayFrame = document.getElementById('tray-certs-frame');
+        if (trayFrame && !trayFrame.getAttribute('src') && trayFrame.dataset.src) {
+            trayFrame.setAttribute('src', trayFrame.dataset.src);
+        }
+    }
+
     const modal = tray.querySelector('.tray-modal');
     if (modal && typeof gsap !== 'undefined') {
+        gsap.killTweensOf(modal);
         gsap.fromTo(modal,
-            { scale: 0.94, y: 20, opacity: 0 },
-            { scale: 1, y: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }
+            { scale: 0.96, y: 14, opacity: 0 },
+            { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: 'expo.out' }
         );
+    }
+
+    const focusTarget = tray.querySelector('.tray-close-btn') || modal;
+    if (focusTarget) {
+        requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
     }
 }
 
 function closeTray(id) {
     const tray = document.getElementById(id);
-    if (!tray) return;
+    if (!tray || tray.dataset.closing === 'true' || !tray.classList.contains('active')) return;
+
+    tray.dataset.closing = 'true';
+
+    if (id === 'tray-music' && subAppState.isPlayingMusic) {
+        pauseMusicPlayback();
+    }
+
+    const finalize = () => {
+        tray.classList.remove('active');
+        tray.setAttribute('aria-hidden', 'true');
+        tray.inert = true;
+        tray.style.display = 'none';
+        delete tray.dataset.closing;
+        document.body.style.overflow = '';
+        if (DOM.app) DOM.app.classList.remove('modal-open');
+
+        if (state.lastTrayTrigger && typeof state.lastTrayTrigger.focus === 'function' && document.contains(state.lastTrayTrigger)) {
+            state.lastTrayTrigger.focus({ preventScroll: true });
+        }
+    };
 
     const modal = tray.querySelector('.tray-modal');
     if (modal && typeof gsap !== 'undefined') {
+        gsap.killTweensOf(modal);
         gsap.to(modal, {
-            scale: 0.95,
-            y: 15,
+            scale: 0.96,
+            y: 12,
             opacity: 0,
-            duration: 0.22,
+            duration: 0.18,
             ease: 'power2.in',
-            onComplete: () => {
-                tray.classList.remove('active');
-                tray.setAttribute('aria-hidden', 'true');
-                document.body.style.overflow = '';
-                if (DOM.app) DOM.app.classList.remove('modal-open');
-            }
+            onComplete: finalize
         });
     } else {
-        tray.classList.remove('active');
-        tray.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (DOM.app) DOM.app.classList.remove('modal-open');
+        finalize();
     }
 }
 
 // ============================================
 // MUSIC OS ENGINE
 // ============================================
+let musicControlsRef = {};
+
+function pauseMusicPlayback() {
+    subAppState.isPlayingMusic = false;
+    clearInterval(subAppState.musicTimer);
+    if (musicControlsRef.playBtn) {
+        musicControlsRef.playBtn.innerHTML = ICON_PLAY;
+        musicControlsRef.playBtn.setAttribute('aria-label', 'Play preview');
+    }
+    if (musicControlsRef.discEl) {
+        musicControlsRef.discEl.classList.remove('spinning');
+    }
+}
+
 function initMusicOS() {
     const playlistNav = document.getElementById('music-playlist-list');
     const songQueue = document.getElementById('music-song-queue');
@@ -711,13 +745,15 @@ function initMusicOS() {
     const scrubFill = document.getElementById('player-progress');
     const curTimeEl = document.getElementById('player-current-time');
 
+    musicControlsRef = { playBtn, discEl };
+
     if (!playlistNav) return;
 
     playlistNav.innerHTML = MUSIC_PLAYLISTS.map((pl, i) => `
         <li>
-            <button class="stack-btn ${i === 0 ? 'active' : ''}" data-idx="${i}">
-                <span>✦</span>
-                <span>${pl.title}</span>
+            <button type="button" class="stack-btn ${i === 0 ? 'active' : ''}" data-idx="${i}">
+                <span class="stack-btn-icon">${ICON_STAR}</span>
+                <span class="stack-btn-label">${pl.title}</span>
             </button>
         </li>
     `).join('');
@@ -750,16 +786,14 @@ function initMusicOS() {
                     <td>${s.artist}</td>
                     <td>${s.duration}</td>
                     <td>
-                        <button class="track-play-btn" data-track="${s.title}" data-artist="${s.artist}" aria-label="Play ${s.title}">▶</button>
+                        <button type="button" class="track-play-btn" data-track="${s.title}" data-artist="${s.artist}" aria-label="Play ${s.title}">${ICON_PLAY}</button>
                     </td>
                 </tr>
             `).join('');
 
             songQueue.querySelectorAll('.track-play-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const t = btn.getAttribute('data-track');
-                    const a = btn.getAttribute('data-artist');
-                    playTrack(t, a);
+                    playTrack(btn.getAttribute('data-track'), btn.getAttribute('data-artist'));
                 });
             });
         }
@@ -771,20 +805,25 @@ function initMusicOS() {
         if (nowTitle) nowTitle.textContent = title;
         if (nowArtist) nowArtist.textContent = artist;
         subAppState.isPlayingMusic = true;
-        if (playBtn) playBtn.textContent = '⏸';
+        if (playBtn) {
+            playBtn.innerHTML = ICON_PAUSE;
+            playBtn.setAttribute('aria-label', 'Pause preview');
+        }
         if (discEl) discEl.classList.add('spinning');
         startScrubber();
     }
 
     function togglePlay() {
-        subAppState.isPlayingMusic = !subAppState.isPlayingMusic;
-        if (playBtn) playBtn.textContent = subAppState.isPlayingMusic ? '⏸' : '▶';
-        if (discEl) discEl.classList.toggle('spinning', subAppState.isPlayingMusic);
-
         if (subAppState.isPlayingMusic) {
-            startScrubber();
+            pauseMusicPlayback();
         } else {
-            clearInterval(subAppState.musicTimer);
+            subAppState.isPlayingMusic = true;
+            if (playBtn) {
+                playBtn.innerHTML = ICON_PAUSE;
+                playBtn.setAttribute('aria-label', 'Pause preview');
+            }
+            if (discEl) discEl.classList.add('spinning');
+            startScrubber();
         }
     }
 
@@ -803,7 +842,7 @@ function initMusicOS() {
 }
 
 // ============================================
-// VISUAL SPACE & LIGHTBOX
+// VISUAL SPACE & ACCESSIBLE LIGHTBOX
 // ============================================
 function getOptimizedImageUrl(url, width = 500) {
     if (!url || typeof url !== 'string') return url;
@@ -819,7 +858,11 @@ function initVisualGallery() {
 
     function renderCategory(cat) {
         subAppState.activeVisualCategory = cat;
-        tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-category') === cat));
+        tabs.forEach(t => {
+            const isActive = t.getAttribute('data-category') === cat;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
 
         let photos = [];
         if (cat === 'all') {
@@ -837,16 +880,16 @@ function initVisualGallery() {
 
         if (grid) {
             grid.innerHTML = photos.map((p, i) => `
-                <div class="gallery-item" data-idx="${i}">
+                <button type="button" class="gallery-item" data-idx="${i}" aria-label="View ${p.title} (${p.tag})">
                     <img src="${getOptimizedImageUrl(p.url, 500)}" alt="${p.title}" class="gallery-img" loading="lazy" decoding="async" />
                     <div class="gallery-caption">${p.title} · ${p.tag}</div>
-                </div>
+                </button>
             `).join('');
 
             grid.querySelectorAll('.gallery-item').forEach(cell => {
                 cell.addEventListener('click', () => {
                     const idx = parseInt(cell.getAttribute('data-idx'), 10);
-                    openLightbox(photos, idx);
+                    openLightbox(photos, idx, cell);
                 });
             });
         }
@@ -856,24 +899,31 @@ function initVisualGallery() {
 
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            const cat = tab.getAttribute('data-category');
-            renderCategory(cat);
+            renderCategory(tab.getAttribute('data-category'));
         });
     });
 
     initLightboxControls();
 }
 
-function openLightbox(photosList, index) {
+function openLightbox(photosList, index, triggerEl) {
     subAppState.activeImagesList = photosList;
     subAppState.lightboxIndex = index;
+    state.lastLightboxTrigger = triggerEl || document.activeElement;
 
     const lb = document.getElementById('lightbox');
     if (!lb) return;
 
     updateLightboxView();
-    lb.classList.add('active');
+    lb.style.display = 'flex';
+    lb.inert = false;
+    lb.removeAttribute('inert');
     lb.setAttribute('aria-hidden', 'false');
+    void lb.offsetWidth;
+    lb.classList.add('active');
+
+    const closeBtn = document.getElementById('lightbox-close');
+    if (closeBtn) requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
 }
 
 function updateLightboxView() {
@@ -889,9 +939,15 @@ function updateLightboxView() {
 
 function closeLightbox() {
     const lb = document.getElementById('lightbox');
-    if (lb) {
-        lb.classList.remove('active');
-        lb.setAttribute('aria-hidden', 'true');
+    if (!lb || !lb.classList.contains('active')) return;
+
+    lb.classList.remove('active');
+    lb.setAttribute('aria-hidden', 'true');
+    lb.inert = true;
+    lb.style.display = 'none';
+
+    if (state.lastLightboxTrigger && typeof state.lastLightboxTrigger.focus === 'function' && document.contains(state.lastLightboxTrigger)) {
+        state.lastLightboxTrigger.focus({ preventScroll: true });
     }
 }
 
@@ -900,6 +956,13 @@ function initLightboxControls() {
     const backdrop = document.getElementById('lightbox-backdrop');
     const prevBtn = document.getElementById('lightbox-prev');
     const nextBtn = document.getElementById('lightbox-next');
+    const lb = document.getElementById('lightbox');
+
+    if (lb && !lb.classList.contains('active')) {
+        lb.setAttribute('aria-hidden', 'true');
+        lb.inert = true;
+        lb.style.display = 'none';
+    }
 
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
     if (backdrop) backdrop.addEventListener('click', closeLightbox);
@@ -923,9 +986,7 @@ function initLightboxControls() {
     }
 
     document.addEventListener('keydown', e => {
-        const lb = document.getElementById('lightbox');
-        if (!lb || !lb.classList.contains('active')) return;
-
+        if (!lb || !lb.classList.contains('active') || !subAppState.activeImagesList.length) return;
         if (e.key === 'ArrowLeft') {
             subAppState.lightboxIndex = (subAppState.lightboxIndex - 1 + subAppState.activeImagesList.length) % subAppState.activeImagesList.length;
             updateLightboxView();
@@ -937,7 +998,7 @@ function initLightboxControls() {
 }
 
 // ============================================
-// CAR PRICE PREDICTOR ENGINE
+// CAR PRICE PREDICTOR (CLIENT-SIDE APPROXIMATION)
 // ============================================
 function initCarPredictor() {
     const brandChips = document.querySelectorAll('#car-brand-pills .choice-chip');
@@ -1006,12 +1067,40 @@ function initCarPredictor() {
 // ============================================
 // SYSTEM TELEMETRY
 // ============================================
-function initTelemetry() {
+function updateTelemetryValues() {
     const vpEl = document.getElementById('telemetry-viewport');
-    function updateVp() {
-        if (vpEl) vpEl.textContent = `${window.innerWidth} × ${window.innerHeight} px`;
-    }
-    updateVp();
-    window.addEventListener('resize', updateVp, { passive: true });
+    const navEl = document.getElementById('telemetry-nav-mode');
+    if (vpEl) vpEl.textContent = `${window.innerWidth} × ${window.innerHeight} px`;
+    if (navEl) navEl.textContent = window.innerWidth <= 900 ? 'Dynamic Island' : 'Right Rail Dock';
 }
 
+function initTelemetry() {
+    updateTelemetryValues();
+    window.addEventListener('resize', updateTelemetryValues, { passive: true });
+}
+
+// ============================================
+// CERTIFICATES DRIVE PREVIEW (GRID / LIST)
+// ============================================
+function initCertificates() {
+    const DRIVE_FOLDER_ID = '1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7';
+    document.querySelectorAll('[data-cert-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const viewMode = btn.getAttribute('data-cert-view') === 'list' ? 'list' : 'grid';
+            const targetId = btn.getAttribute('data-cert-target') || 'certs-drive-frame';
+            const frame = document.getElementById(targetId);
+
+            document.querySelectorAll(`[data-cert-target="${targetId}"][data-cert-view]`).forEach(sibling => {
+                const active = sibling === btn;
+                sibling.classList.toggle('active', active);
+                sibling.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            if (frame) {
+                const nextUrl = `https://drive.google.com/embeddedfolderview?id=${DRIVE_FOLDER_ID}#${viewMode}`;
+                frame.dataset.src = nextUrl;
+                frame.setAttribute('src', nextUrl);
+            }
+        });
+    });
+}

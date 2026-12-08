@@ -293,7 +293,7 @@ function initCursor() {
 
     // Image hover - show label
     document.addEventListener('mouseenter', e => {
-        if (e.target.closest('.masonry-item')) {
+        if (e.target instanceof Element && e.target.closest('.masonry-item')) {
             DOM.cursor.classList.add('action');
             DOM.cursorLabel.textContent = 'View';
             DOM.cursorLabel.classList.add('visible');
@@ -301,7 +301,7 @@ function initCursor() {
     }, true);
 
     document.addEventListener('mouseleave', e => {
-        if (e.target.closest('.masonry-item')) {
+        if (e.target instanceof Element && e.target.closest('.masonry-item')) {
             DOM.cursor.classList.remove('action');
             DOM.cursorLabel.classList.remove('visible');
         }
@@ -681,11 +681,11 @@ function initTouch() {
 
     // Gallery: masonry items touch feedback
     document.addEventListener('touchstart', e => {
-        const item = e.target.closest('.masonry-item');
+        const item = e.target instanceof Element ? e.target.closest('.masonry-item') : null;
         if (item) gsap.to(item, { scale: 0.97, duration: 0.15 });
     }, { passive: true });
     document.addEventListener('touchend', e => {
-        const item = e.target.closest('.masonry-item');
+        const item = e.target instanceof Element ? e.target.closest('.masonry-item') : null;
         if (item) gsap.to(item, { scale: 1, duration: 0.3, ease: 'elastic.out(1,0.4)' });
     }, { passive: true });
 }

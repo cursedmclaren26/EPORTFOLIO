@@ -4,83 +4,38 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="format-detection" content="telephone=no">
-    <title>Vansh Khanna | Portfolio</title>
-    <meta name="description" content="Portfolio of Vansh Khanna - Engineering Student, Builder, Explorer.">
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Vansh Khanna | B.Tech CSE Portfolio</title>
+    <meta name="description"
+        content="E-Portfolio of Vansh Khanna — B.Tech CSE Student at Manav Rachna University (2025–2029). Machine learning, creative software systems, on-device AI, and VASHAYA visuals." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230052FF'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='28' font-weight='900' fill='%23ffffff'%3EVK%3C/text%3E%3C/svg%3E" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
+        rel="stylesheet" />
 
-    <link rel="stylesheet" href="portfolio.css?v=20261116_perf_gallery_v22" />
-
-    <style>
-        /* Immediate override to guarantee gallery un-stacking even if browser caches CSS */
-        .gallery-masonry {
-            display: grid !important;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important;
-            grid-auto-rows: max-content !important;
-            gap: 16px !important;
-            padding: 24px 26px !important;
-            flex: 1 1 auto !important;
-            min-height: 0 !important;
-            height: auto !important;
-            max-height: none !important;
-            align-content: start !important;
-            overflow-y: auto !important;
-            -webkit-overflow-scrolling: touch !important;
-            contain: paint !important;
-        }
-
-        .gallery-item {
-            aspect-ratio: 4/3 !important;
-            border-radius: 16px !important;
-            overflow: hidden !important;
-            position: relative !important;
-            height: auto !important;
-            will-change: transform !important;
-        }
-
-        .gallery-img {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-            display: block !important;
-        }
-
-        @media (max-width: 768px) {
-            .gallery-masonry {
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 12px !important;
-                padding: 16px !important;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .gallery-masonry {
-                grid-template-columns: 1fr !important;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="portfolio.css?v=20261208_eportfolio_v28" />
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- GRAIN TEXTURE -->
-    <div class="grain"></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <!-- MINIMALIST CURSOR -->
-    <div class="cursor"></div>
-    <div class="cursor-label"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-label" aria-hidden="true"></div>
 
     <!-- ========================================
          INTRO / LOADING (BYPASSED FOR INSTANT LOAD)
          ======================================== -->
-    <div class="intro" style="display: none !important;">
+    <div class="intro" style="display: none !important;" aria-hidden="true">
         <div class="intro-brand"><span>VANSH</span></div>
         <div class="intro-sub"><span>Portfolio</span></div>
         <div class="intro-progress">
@@ -94,25 +49,33 @@
     <div class="app">
 
         <!-- HERO BACKGROUND -->
-        <div class="hero-bg"></div>
+        <div class="hero-bg" aria-hidden="true"></div>
 
         <!-- FLOATING BRAND MARK -->
-        <div class="brand-mark">
+        <div class="brand-mark" aria-hidden="true">
             <div class="brand-letter">V</div>
         </div>
 
         <!-- HEADER -->
         <header class="header">
             <div class="header-left">
-                <span class="brand-badge-mini">VK</span>
+                <span class="brand-badge-mini" aria-hidden="true">VK</span>
                 <div>
                     <div class="logo">VANSH KHANNA</div>
-                    <div class="header-tagline">Engineer · Builder · Explorer</div>
+                    <div class="header-tagline">B.Tech CSE · MRU (2025–2029)</div>
                 </div>
             </div>
             <div class="header-right">
+                <a href="Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer" class="header-cv-link">
+                    <span>Resume / CV</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
                 <div class="header-status">
-                    <span class="status-beacon"></span>
+                    <span class="status-beacon" aria-hidden="true"></span>
                     <span class="status-text">Available for Roles</span>
                 </div>
                 <div class="header-time" id="header-clock">--:-- IST</div>
@@ -120,294 +83,637 @@
         </header>
 
         <!-- DOCK (Desktop Right Side Continuous Scroll Menu) -->
-        <nav class="dock" id="desktop-dock" aria-label="Section Navigation">
-            <button class="dock-item active" data-nav-target="0">Home</button>
-            <button class="dock-item" data-nav-target="1">About</button>
-            <button class="dock-item" data-nav-target="2">Projects</button>
-            <button class="dock-item" data-nav-target="3">Education</button>
-            <button class="dock-item" data-nav-target="4">Contact</button>
+        <nav class="dock" id="desktop-dock" aria-label="Primary Section Navigation">
+            <button type="button" class="dock-item active" data-nav-target="0" aria-current="true">Home</button>
+            <button type="button" class="dock-item" data-nav-target="1">About</button>
+            <button type="button" class="dock-item" data-nav-target="2">Projects</button>
+            <button type="button" class="dock-item" data-nav-target="3">Education</button>
+            <button type="button" class="dock-item" data-nav-target="4">Contact</button>
         </nav>
 
-        <!-- ========================================
-             SECTION: HOME (FUSION HERO)
-             ======================================== -->
-        <section class="section active" id="section-home">
-            <div class="hero-content">
-                <div class="hero-text-col">
-                    <div class="hero-eyebrow">
-                        <span>✦ Creative Engineer & Systems Explorer</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        <span class="line"><span>Designing</span></span>
-                        <span class="line"><span>Meaningful</span></span>
-                        <span class="line"><span>Tech</span></span>
-                    </h1>
-
-                    <p class="hero-sub">
-                        Undergraduate in Computer Science at <strong>Manav Rachna University</strong>. Crafting tactile
-                        software, training predictive ML models, and exploring fine-art visuals.
-                    </p>
-
-                    <div class="stat-row">
-                        <div class="stat-pill"><span class="stat-icon">🎓</span> <strong>MRU CSE</strong> · 2025–2029
+        <main id="main-content">
+            <!-- ========================================
+                 SECTION: HOME (FUSION HERO)
+                 ======================================== -->
+            <section class="section active" id="section-home" aria-labelledby="hero-heading">
+                <div class="hero-content">
+                    <div class="hero-text-col">
+                        <div class="hero-eyebrow">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                            </svg>
+                            <span>Creative Engineer &amp; Systems Explorer</span>
                         </div>
-                        <div class="stat-pill"><span class="stat-icon">📷</span> <strong>VASHAYA</strong> Visuals</div>
-                        <div class="stat-pill"><span class="stat-icon">⚡</span> <strong>4</strong> Live Engines</div>
-                    </div>
 
-                    <div class="hero-cta-group">
-                        <button class="hero-cta-btn primary" data-nav-target="2">Explore Selected Works ↓</button>
-                        <button class="hero-cta-btn secondary" data-nav-target="1">About Vansh →</button>
-                    </div>
-                </div>
+                        <h1 class="hero-title" id="hero-heading">
+                            <span class="line"><span>Designing</span></span>
+                            <span class="line"><span>Meaningful</span></span>
+                            <span class="line"><span>Tech</span></span>
+                        </h1>
 
-                <div class="hero-avatar-col">
-                    <div class="avatar-card-unit">
-                        <div class="hardware-sensors" aria-hidden="true">
-                            <span class="sensor-dot"></span>
-                            <span class="sensor-ring"></span>
-                        </div>
-                        <div class="avatar-halo">
-                            <div class="avatar-frame">
-                                <img src="avatar.jpg" alt="Vansh Khanna Portrait" class="avatar-img" />
+                        <p class="hero-sub">
+                            <strong>Vansh Khanna</strong> — B.Tech CSE student at <strong>Manav Rachna University
+                                (2025–2029)</strong>. Building live ML pipelines, local AI automation workflows,
+                            embedded RFID hardware, and visual studies under VASHAYA.
+                        </p>
+
+                        <div class="stat-row">
+                            <div class="stat-pill">
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                    </svg>
+                                </span>
+                                <span><strong>MRU CSE</strong> · 2025–2029</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                        <circle cx="12" cy="13" r="4" />
+                                    </svg>
+                                </span>
+                                <span><strong>VASHAYA</strong> Visuals</span>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-icon" aria-hidden="true">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                                    </svg>
+                                </span>
+                                <span><strong>4</strong> Interactive Engines</span>
                             </div>
                         </div>
-                        <div class="avatar-tag">
-                            <span class="star">✦</span> Vansh
+
+                        <div class="hero-cta-group">
+                            <button type="button" class="hero-cta-btn primary" data-nav-target="2">
+                                <span>Explore Selected Works</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <polyline points="19 12 12 19 5 12" />
+                                </svg>
+                            </button>
+                            <button type="button" class="hero-cta-btn secondary" data-nav-target="1">
+                                <span>About Vansh</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </button>
                         </div>
-                        <div class="avatar-role-pill">Creative Engineering · Delhi NCR</div>
                     </div>
-                </div>
-            </div>
 
-            <!-- DOWNWARD SCROLL INDICATOR (Clean mobile cue & desktop smooth shortcut) -->
-            <div class="hero-scroll-cue" id="hero-scroll-cue">
-                <a href="#section-about" class="scroll-cue-link" data-nav-target="1"
-                    aria-label="Scroll down to explore">
-                    <span class="scroll-cue-text">Scroll to explore</span>
-                    <div class="scroll-cue-arrow-pill">
-                        <svg class="scroll-cue-svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <polyline points="19 12 12 19 5 12"></polyline>
-                        </svg>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <!-- ========================================
-             SECTION: ABOUT (SPICY BENTO)
-             ======================================== -->
-        <section class="section" id="section-about">
-            <div class="glass-panel">
-                <div class="section-meta-row">
-                    <p class="section-eyebrow">01 // Identity & Philosophy</p>
-                    <span class="section-badge-pill">MRU CSE · 2029</span>
-                </div>
-                <h2 class="section-title">
-                    <span>T</span><span>h</span><span>e</span><span>&nbsp;</span>
-                    <span>B</span><span>u</span><span>i</span><span>l</span><span>d</span><span>e</span><span>r</span>
-                </h2>
-                <div class="about-grid">
-                    <div class="section-body">
-                        <p class="about-lead">
-                            I treat software engineering like precision industrial design: every interface should be
-                            tactile, responsive, and stripped of unnecessary friction.
-                        </p>
-                        <p>
-                            I'm Vansh Khanna, a Computer Science Engineering undergraduate at Manav Rachna University. I
-                            operate at the intersection of creative frontends, machine learning systems, and visual
-                            design—building focused, high-signal experiences with maximum depth.
-                        </p>
-                        <div class="about-journey-mini">
-                            <div class="journey-item">
-                                <span class="journey-dot"></span>
-                                <div class="journey-info">
-                                    <strong>2025 – 2029</strong>
-                                    <span>Manav Rachna University · B.Tech CSE</span>
+                    <div class="hero-avatar-col">
+                        <div class="avatar-card-unit">
+                            <div class="hardware-sensors" aria-hidden="true">
+                                <span class="sensor-dot"></span>
+                                <span class="sensor-ring"></span>
+                            </div>
+                            <div class="avatar-halo">
+                                <div class="avatar-frame">
+                                    <img src="avatar.jpg" alt="Vansh Khanna Portrait" class="avatar-img" />
                                 </div>
                             </div>
-                            <div class="journey-item">
-                                <span class="journey-dot"></span>
-                                <div class="journey-info">
-                                    <strong>2013 – 2025</strong>
-                                    <span>Modern Delhi International School · Alum</span>
+                            <div class="avatar-tag">
+                                <span class="star" aria-hidden="true">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+                                    </svg>
+                                </span>
+                                <span>Vansh</span>
+                            </div>
+                            <div class="avatar-role-pill">B.Tech CSE · Delhi NCR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOWNWARD SCROLL INDICATOR -->
+                <div class="hero-scroll-cue" id="hero-scroll-cue">
+                    <a href="#section-about" class="scroll-cue-link" data-nav-target="1"
+                        aria-label="Scroll to explore About section">
+                        <span class="scroll-cue-text">Scroll to explore</span>
+                        <div class="scroll-cue-arrow-pill" aria-hidden="true">
+                            <svg class="scroll-cue-svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <polyline points="19 12 12 19 5 12"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- ========================================
+                 SECTION: ABOUT (SPICY BENTO)
+                 ======================================== -->
+            <section class="section" id="section-about" aria-labelledby="about-heading">
+                <div class="glass-panel">
+                    <div class="section-meta-row">
+                        <p class="section-eyebrow">01 // Identity &amp; Philosophy</p>
+                        <span class="section-badge-pill">MRU CSE · 2025–2029</span>
+                    </div>
+                    <h2 class="section-title" id="about-heading">The Builder</h2>
+                    <div class="about-grid">
+                        <div class="section-body">
+                            <p class="about-lead">
+                                I treat software engineering like precision industrial design: every interface should be
+                                tactile, verifiable, and stripped of unnecessary friction.
+                            </p>
+                            <p>
+                                I'm Vansh Khanna, a B.Tech Computer Science &amp; Engineering student at Manav Rachna
+                                University (2025–2029). Across predictive ML pipelines, local LLM automation, RFID
+                                embedded hardware, and VASHAYA visual curation, I build end-to-end systems grounded in
+                                clean methodology and human-centered execution.
+                            </p>
+
+                            <div class="about-journey-mini">
+                                <div class="journey-item">
+                                    <span class="journey-dot" aria-hidden="true"></span>
+                                    <div class="journey-info">
+                                        <strong>Media Coordinator · Dr. O.P. Bhalla Foundation</strong>
+                                        <span>Manav Rachna University — Event media coverage, visual curation &amp;
+                                            outreach</span>
+                                    </div>
+                                </div>
+                                <div class="journey-item">
+                                    <span class="journey-dot" aria-hidden="true"></span>
+                                    <div class="journey-info">
+                                        <strong>Secretary, Techno Club &amp; Member, Student Council</strong>
+                                        <span>Modern Delhi International School — Stage operations, event scheduling
+                                            &amp; presenter coordination</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="languages-block">
+                                <span class="sub-label">Languages</span>
+                                <div class="coursework-pills">
+                                    <span class="course-pill">English</span>
+                                    <span class="course-pill">Hindi</span>
+                                    <span class="course-pill">Basic French</span>
                                 </div>
                             </div>
                         </div>
+
+                        <div class="about-skills-col">
+                            <p class="section-eyebrow">Competencies &amp; Systems</p>
+                            <ul class="skill-list">
+                                <li><span class="skill-dot blue" aria-hidden="true"></span>Machine Learning &amp;
+                                    Zero-Leakage Pipelines</li>
+                                <li><span class="skill-dot amber" aria-hidden="true"></span>On-Device AI (Llama &amp;
+                                    Qwen Automation)</li>
+                                <li><span class="skill-dot emerald" aria-hidden="true"></span>Embedded Hardware &amp;
+                                    RFID Systems</li>
+                                <li><span class="skill-dot coral" aria-hidden="true"></span>Creative Frontend &amp; UI
+                                    Architecture</li>
+                                <li><span class="skill-dot purple" aria-hidden="true"></span>Visual Arts &amp; Media
+                                    Curation (VASHAYA)</li>
+                                <li><span class="skill-dot cyan" aria-hidden="true"></span>Operations &amp; Stage
+                                    Leadership</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="about-skills-col">
-                        <p class="section-eyebrow">Competencies & Systems</p>
-                        <ul class="skill-list">
-                            <li><span class="skill-dot blue"></span>Creative Engineering</li>
-                            <li><span class="skill-dot coral"></span>Experience Strategy</li>
-                            <li><span class="skill-dot amber"></span>Machine Learning Models</li>
-                            <li><span class="skill-dot emerald"></span>Systems Architecture</li>
-                            <li><span class="skill-dot purple"></span>Visual Arts & Curation</li>
-                            <li><span class="skill-dot cyan"></span>Team Leadership</li>
-                        </ul>
+                </div>
+            </section>
+
+            <!-- ========================================
+                 SECTION: PROJECTS (INTERACTIVE ENGINES & BUILD LOG)
+                 ======================================== -->
+            <section class="section" id="section-projects" aria-labelledby="projects-heading">
+                <div class="glass-panel">
+                    <div class="section-meta-row">
+                        <p class="section-eyebrow">02 // Interactive Engines &amp; Deliverables</p>
+                        <span class="section-badge-pill">4 Live Sub-Apps · 6 Builds</span>
                     </div>
+                    <h2 class="section-title" id="projects-heading">Selected Works</h2>
+
+                    <div class="projects-grid">
+                        <article class="project-card" data-card-tray="tray-car">
+                            <div>
+                                <span class="project-year">2026 · Live ML App + 6 Artifacts</span>
+                                <h3>Used-Car Price Valuation System</h3>
+                                <p>End-to-end Indian resale valuation engine (Tuned SVR RBF, 12 → 9 feature reduction,
+                                    84.45% 5-Fold CV R², 91.14% Test R², 55/55 PyTest) with Poster, Report, Workbook,
+                                    Slides &amp; Notebook.</p>
+                            </div>
+                            <button type="button" class="project-badge badge-amber" data-open-tray="tray-car">
+                                <span>Launch Simulator &amp; Artifacts</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </button>
+                        </article>
+
+                        <article class="project-card" data-card-tray="tray-visual">
+                            <div>
+                                <span class="project-year">Ongoing · Visual OS</span>
+                                <h3>Visual Space (VASHAYA)</h3>
+                                <p>Curated fine-art photography archive hosted on Cloudinary with category filtering,
+                                    fullscreen lightbox navigation, and dedicated gallery view.</p>
+                            </div>
+                            <button type="button" class="project-badge badge-coral" data-open-tray="tray-visual">
+                                <span>Explore Gallery</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </button>
+                        </article>
+
+                        <article class="project-card" data-card-tray="tray-music">
+                            <div>
+                                <span class="project-year">2026 · Music OS</span>
+                                <h3>Music Player</h3>
+                                <p>Interactive sound deck UI prototype featuring curated playlists, vinyl deck
+                                    animation, and responsive queue playback controls.</p>
+                            </div>
+                            <button type="button" class="project-badge badge-blue" data-open-tray="tray-music">
+                                <span>Launch Sound Deck</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </button>
+                        </article>
+
+                        <article class="project-card" data-card-tray="tray-system">
+                            <div>
+                                <span class="project-year">2026 · Telemetry</span>
+                                <h3>Portfolio System</h3>
+                                <p>Runtime telemetry inspector tracking compositor frame targets, responsive viewport
+                                    state, and accessible keyboard navigation.</p>
+                            </div>
+                            <button type="button" class="project-badge badge-emerald" data-open-tray="tray-system">
+                                <span>Inspect System</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </button>
+                        </article>
+
+                        <article class="project-card project-card-static project-card-ai">
+                            <div>
+                                <span class="project-year year-cyan">Ongoing · Local LLM Systems</span>
+                                <h3>On-Device AI Assistant</h3>
+                                <p>Privacy-first assistant running local LLMs (Llama &amp; Qwen) for offline system
+                                    navigation, file lookup, and desktop task automation without cloud dependency.</p>
+                            </div>
+                            <div class="card-tech-row">
+                                <span class="tech-tag">Llama</span>
+                                <span class="tech-tag">Qwen</span>
+                                <span class="tech-tag">Task Automation</span>
+                            </div>
+                        </article>
+
+                        <article class="project-card project-card-static project-card-rfid">
+                            <div>
+                                <span class="project-year year-violet">Hardware · Embedded Systems</span>
+                                <h3>RFID Door Lock &amp; Attendance System</h3>
+                                <p>Hardware access-control module combining RFID card authentication with automated
+                                    real-time attendance logging and verification.</p>
+                            </div>
+                            <div class="card-tech-row">
+                                <span class="tech-tag">RFID Module</span>
+                                <span class="tech-tag">Access Control</span>
+                                <span class="tech-tag">Attendance Log</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+                 SECTION: EDUCATION, EXPERIENCE & CERTIFICATES
+                 ======================================== -->
+            <section class="section" id="section-education" aria-labelledby="education-heading">
+                <div class="glass-panel">
+                    <div class="section-meta-row">
+                        <p class="section-eyebrow">03 // Academic Journey, Leadership &amp; Credentials</p>
+                        <span class="section-badge-pill">Foundations, CSE &amp; Certs</span>
+                    </div>
+                    <h2 class="section-title" id="education-heading">Education &amp; Experience</h2>
+
+                    <div class="edu-exp-grid">
+                        <div class="edu-col">
+                            <h3 class="subsection-heading">Education</h3>
+                            <div class="timeline-stack">
+                                <article class="timeline-card accent-purple">
+                                    <div class="timeline-top">
+                                        <strong>Manav Rachna University</strong>
+                                        <span class="timeline-years">2025 – 2029</span>
+                                    </div>
+                                    <p class="timeline-role">B.Tech Computer Science &amp; Engineering</p>
+                                    <div class="coursework-wrap">
+                                        <span class="sub-label">Key Coursework</span>
+                                        <div class="coursework-pills">
+                                            <span class="course-pill">Discrete Mathematics</span>
+                                            <span class="course-pill">Artificial Intelligence</span>
+                                            <span class="course-pill">Database Management Systems</span>
+                                            <span class="course-pill">Machine Learning</span>
+                                            <span class="course-pill">Introduction to Research</span>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <article class="timeline-card accent-blue">
+                                    <div class="timeline-top">
+                                        <strong>J.N. International School</strong>
+                                        <span class="timeline-years">2023 – 2025</span>
+                                    </div>
+                                    <p class="timeline-role">Higher Secondary Education</p>
+                                </article>
+
+                                <article class="timeline-card accent-amber">
+                                    <div class="timeline-top">
+                                        <strong>Modern Delhi International School</strong>
+                                        <span class="timeline-years">2011 – 2023</span>
+                                    </div>
+                                    <p class="timeline-role">Primary to Secondary Education</p>
+                                </article>
+                            </div>
+                        </div>
+
+                        <div class="exp-col">
+                            <h3 class="subsection-heading">Leadership &amp; Experience</h3>
+                            <div class="timeline-stack">
+                                <article class="timeline-card accent-emerald">
+                                    <div class="timeline-top">
+                                        <strong>Media Coordinator</strong>
+                                        <span class="timeline-years">MRU</span>
+                                    </div>
+                                    <p class="timeline-role">Dr. O.P. Bhalla Foundation, Manav Rachna University</p>
+                                    <p class="timeline-desc">Directing photographic documentation, visual storytelling,
+                                        and digital media coverage for foundation initiatives and campus events.</p>
+                                </article>
+
+                                <article class="timeline-card accent-coral">
+                                    <div class="timeline-top">
+                                        <strong>Secretary, Techno Club &amp; Member, Student Council</strong>
+                                        <span class="timeline-years">MDIS</span>
+                                    </div>
+                                    <p class="timeline-role">Modern Delhi International School</p>
+                                    <p class="timeline-desc">Managed end-to-end stage operations, multi-event
+                                        scheduling, technical run-of-show, and presenter coordination across school
+                                        events.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CERTIFICATES & CREDENTIALS (LIVE AUTO-SYNCED GOOGLE DRIVE EMBED) -->
+                    <div class="certificates-panel" id="certificates-section" aria-labelledby="certs-heading">
+                        <div class="certs-header-row">
+                            <div class="certs-title-block">
+                                <span class="certs-eyebrow">Live Auto-Synced Archive</span>
+                                <h3 class="certs-heading" id="certs-heading">Certificates &amp; Credentials</h3>
+                                <p class="certs-sub">Synced directly with Google Drive — any newly uploaded PDF or certificate appears here automatically.</p>
+                            </div>
+                            <div class="certs-controls">
+                                <div class="certs-view-toggle" role="group" aria-label="Certificates preview layout">
+                                    <button type="button" class="certs-toggle-btn active" data-cert-target="certs-drive-frame" data-cert-view="grid" aria-pressed="true">Grid</button>
+                                    <button type="button" class="certs-toggle-btn" data-cert-target="certs-drive-frame" data-cert-view="list" aria-pressed="false">List</button>
+                                </div>
+                                <button type="button" class="certs-action-btn" data-open-tray="tray-certificates">
+                                    <span>Expand Preview</span>
+                                </button>
+                                <a href="https://drive.google.com/drive/folders/1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7?usp=sharing"
+                                    target="_blank" rel="noopener noreferrer" class="certs-drive-link">
+                                    <span>Open Drive Folder</span>
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="certs-highlights" aria-label="Certificate categories">
+                            <span class="cert-highlight-pill">LinkedIn Learning · ML &amp; AI</span>
+                            <span class="cert-highlight-pill">LinkedIn Learning · Java OOP &amp; SOLID</span>
+                            <span class="cert-highlight-pill">Infosys Springboard · Python DSA</span>
+                            <span class="cert-highlight-pill">Unstop · IIM Kashipur, IIM Indore &amp; St. Stephen's</span>
+                            <span class="cert-highlight-pill">MRU INNOSKILL, Mahindra Rise &amp; U.S. Embassy</span>
+                        </div>
+
+                        <div class="certs-frame-wrap">
+                            <iframe
+                                id="certs-drive-frame"
+                                class="certs-drive-frame"
+                                src="https://drive.google.com/embeddedfolderview?id=1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7#grid"
+                                title="Vansh Khanna Certificates — Live Google Drive Folder Preview"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================
+                 SECTION: CONTACT
+                 ======================================== -->
+            <section class="section" id="section-contact" aria-labelledby="contact-heading">
+                <div class="glass-panel">
+                    <div class="section-meta-row">
+                        <p class="section-eyebrow">04 // Connect &amp; Collaborate</p>
+                        <span class="section-badge-pill">Direct Channels</span>
+                    </div>
+                    <h2 class="section-title" id="contact-heading">Contact</h2>
+                    <div class="contact-grid">
+                        <div class="contact-card contact-blue">
+                            <div class="contact-card-head">
+                                <small>Email</small>
+                                <button type="button" class="copy-chip-btn" data-copy="khanna.vansh.xo@gmail.com"
+                                    aria-label="Copy email address">Copy</button>
+                            </div>
+                            <a href="mailto:khanna.vansh.xo@gmail.com"
+                                class="contact-main-link">khanna.vansh.xo@gmail.com</a>
+                        </div>
+
+                        <div class="contact-card contact-violet">
+                            <div class="contact-card-head">
+                                <small>Phone</small>
+                                <button type="button" class="copy-chip-btn" data-copy="+918826326333"
+                                    aria-label="Copy phone number">Copy</button>
+                            </div>
+                            <a href="tel:+918826326333" class="contact-main-link">+91 8826326333</a>
+                        </div>
+
+                        <a href="https://www.linkedin.com/in/vansh-khanna07" target="_blank" rel="noopener noreferrer"
+                            class="contact-card contact-emerald">
+                            <div class="contact-card-head">
+                                <small>LinkedIn</small>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="contact-main-value">Vansh Khanna (/in/vansh-khanna07)</span>
+                        </a>
+
+                        <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                            class="contact-card contact-amber">
+                            <div class="contact-card-head">
+                                <small>GitHub</small>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="contact-main-value">@cursedmclaren26</span>
+                        </a>
+
+                        <a href="https://www.instagram.com/vansh.khanna._?jplx=MXZ6aTg4M3MwaG83cQ%3D%3D&utm_source=qr"
+                            target="_blank" rel="noopener noreferrer" class="contact-card contact-coral">
+                            <div class="contact-card-head">
+                                <small>Instagram</small>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="contact-main-value">@vansh.khanna._</span>
+                        </a>
+
+                        <a href="Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer"
+                            class="contact-card contact-cyan">
+                            <div class="contact-card-head">
+                                <small>Resume / CV</small>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="7 10 12 15 17 10" />
+                                    <line x1="12" y1="15" x2="12" y2="3" />
+                                </svg>
+                            </div>
+                            <span class="contact-main-value">View / Download Updated PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-left">
+                    <strong>Vansh Khanna</strong> · B.Tech CSE, Manav Rachna University (2025–2029)
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/vansh-khanna07" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://drive.google.com/drive/folders/1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7?usp=sharing"
+                        target="_blank" rel="noopener noreferrer">Certificates</a>
+                    <a href="Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
+                    <a href="mailto:khanna.vansh.xo@gmail.com">Email</a>
                 </div>
             </div>
-        </section>
+        </footer>
 
         <!-- ========================================
-             SECTION: PROJECTS (INTERACTIVE ENGINES)
-             ======================================== -->
-        <section class="section" id="section-projects">
-            <div class="glass-panel">
-                <div class="section-meta-row">
-                    <p class="section-eyebrow">02 // Interactive Engines</p>
-                    <span class="section-badge-pill">4 Live Sub-Apps</span>
-                </div>
-                <h2 class="section-title">
-                    <span>S</span><span>e</span><span>l</span><span>e</span><span>c</span><span>t</span><span>e</span><span>d</span><span>&nbsp;</span>
-                    <span>W</span><span>o</span><span>r</span><span>k</span><span>s</span>
-                </h2>
-                <div class="projects-grid">
-                    <div class="project-card" data-open-tray="tray-music" role="button" tabindex="0">
-                        <span class="project-year">2026 · Sound Engine</span>
-                        <h3>Music Player</h3>
-                        <p>Immersive music interface with curated playlists, live vinyl motion, and context-aware audio
-                            scrub controls.</p>
-                        <span class="project-badge badge-blue">Launch Sound Deck ↗</span>
-                    </div>
-
-                    <div class="project-card" data-open-tray="tray-visual" role="button" tabindex="0">
-                        <span class="project-year">2024–2026 · Visual Archive</span>
-                        <h3>Visual Space</h3>
-                        <p>Curated fine-art photography portfolio under VASHAYA with dynamic category filtering and
-                            cinematic lightbox experience.</p>
-                        <span class="project-badge badge-coral">Explore Gallery ↗</span>
-                    </div>
-
-                    <div class="project-card" data-open-tray="tray-car" role="button" tabindex="0">
-                        <span class="project-year">2026 · Machine Learning</span>
-                        <h3>Car Price Predictor</h3>
-                        <p>Used-car valuation engine for the Indian market. Tuned SVR (RBF) over 9 reduced features blended with calibrated depreciation and live cloud API.</p>
-                        <span class="project-badge badge-amber">Launch Simulator ↗</span>
-                    </div>
-
-                    <div class="project-card" data-open-tray="tray-system" role="button" tabindex="0">
-                        <span class="project-year">2026 · Telemetry</span>
-                        <h3>Portfolio System</h3>
-                        <p>Runtime telemetry, compositor performance metrics, and evolving cinematic design language.
-                        </p>
-                        <span class="project-badge badge-emerald">Inspect System ↗</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================
-             SECTION: EDUCATION
-             ======================================== -->
-        <section class="section" id="section-education">
-            <div class="glass-panel">
-                <div class="section-meta-row">
-                    <p class="section-eyebrow">03 // Academic Journey</p>
-                    <span class="section-badge-pill">Foundations & CSE</span>
-                </div>
-                <h2 class="section-title">
-                    <span>E</span><span>d</span><span>u</span><span>c</span><span>a</span><span>t</span><span>i</span><span>o</span><span>n</span>
-                </h2>
-                <div class="section-body">
-                    <p><strong>2025 – 2029</strong> · Manav Rachna University</p>
-                    <p>Computer Science Engineering · Building research-backed, human-first products.</p>
-                    <br>
-                    <p><strong>2013 – 2025</strong> · Modern Delhi International School</p>
-                    <p>Science + Design foundations, interdisciplinary clubs and leadership initiatives.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================
-             SECTION: CONTACT
-             ======================================== -->
-        <section class="section" id="section-contact">
-            <div class="glass-panel">
-                <div class="section-meta-row">
-                    <p class="section-eyebrow">04 // Connect & Collaborate</p>
-                    <span class="section-badge-pill">Direct Channels</span>
-                </div>
-                <h2 class="section-title">
-                    <span>C</span><span>o</span><span>n</span><span>t</span><span>a</span><span>c</span><span>t</span>
-                </h2>
-                <div class="contact-grid">
-                    <div class="contact-card" data-copy="vanshkhanna26@gmail.com">
-                        <small>Email</small>
-                        <a href="mailto:vanshkhanna26@gmail.com">vanshkhanna26@gmail.com</a>
-                    </div>
-                    <div class="contact-card" data-copy="+919811163339">
-                        <small>Phone</small>
-                        <a href="tel:+919811163339">+91 98111 63339</a>
-                    </div>
-                    <div class="contact-card">
-                        <small>Instagram</small>
-                        <a href="https://instagram.com/vashaya" target="_blank" rel="noopener noreferrer">@vashaya</a>
-                    </div>
-                    <div class="contact-card">
-                        <small>LinkedIn</small>
-                        <a href="https://linkedin.com/in/vansh-khanna-2026" target="_blank"
-                            rel="noopener noreferrer">Vansh Khanna</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================
-             DYNAMIC ISLAND MORPHING BOTTOM NAV
+             DYNAMIC ISLAND MORPHING MOBILE NAV
              ======================================== -->
         <div class="island-scrim" id="island-scrim" aria-hidden="true"></div>
-        <nav class="nav-island" id="nav-island" aria-label="Section Navigation">
+        <nav class="nav-island" id="nav-island" aria-label="Mobile Section Navigation">
             <!-- EXPANDED ISLAND MENU (MORPHED STATE) -->
-            <div class="island-expanded" id="island-expanded" aria-hidden="true">
+            <div class="island-expanded" id="island-expanded" aria-hidden="true" inert>
                 <div class="island-header">
                     <span class="island-eyebrow">Index</span>
-                    <button class="island-close-btn" id="island-close-btn" aria-label="Collapse Navigation">✕</button>
+                    <button type="button" class="island-close-btn" id="island-close-btn"
+                        aria-label="Collapse Navigation">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
                 </div>
                 <div class="island-menu">
-                    <button class="island-item active" data-index="0">
+                    <button type="button" class="island-item active" data-index="0">
                         <span class="island-num">01</span>
                         <span class="island-name">Home</span>
-                        <span class="island-indicator">●</span>
+                        <span class="island-indicator" aria-hidden="true"></span>
                     </button>
-                    <button class="island-item" data-index="1">
+                    <button type="button" class="island-item" data-index="1">
                         <span class="island-num">02</span>
                         <span class="island-name">About</span>
-                        <span class="island-indicator">●</span>
+                        <span class="island-indicator" aria-hidden="true"></span>
                     </button>
-                    <button class="island-item" data-index="2">
+                    <button type="button" class="island-item" data-index="2">
                         <span class="island-num">03</span>
                         <span class="island-name">Projects</span>
-                        <span class="island-indicator">●</span>
+                        <span class="island-indicator" aria-hidden="true"></span>
                     </button>
-                    <button class="island-item" data-index="3">
+                    <button type="button" class="island-item" data-index="3">
                         <span class="island-num">04</span>
                         <span class="island-name">Education</span>
-                        <span class="island-indicator">●</span>
+                        <span class="island-indicator" aria-hidden="true"></span>
                     </button>
-                    <button class="island-item" data-index="4">
+                    <button type="button" class="island-item" data-index="4">
                         <span class="island-num">05</span>
                         <span class="island-name">Contact</span>
-                        <span class="island-indicator">●</span>
+                        <span class="island-indicator" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>
 
             <!-- COLLAPSED ISLAND CAPSULE BAR (DEFAULT STATE) -->
             <div class="island-bar">
-                <button class="island-arrow" id="island-prev" data-dir="prev" aria-label="Previous Section">←</button>
-                <button class="island-trigger" id="island-trigger" aria-label="Toggle Section Menu"
+                <button type="button" class="island-arrow" id="island-prev" data-dir="prev"
+                    aria-label="Previous Section">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                    </svg>
+                </button>
+                <button type="button" class="island-trigger" id="island-trigger" aria-label="Toggle Section Menu"
                     aria-expanded="false">
                     <span class="island-count">01 — 05</span>
-                    <span class="island-divider">·</span>
+                    <span class="island-divider" aria-hidden="true">·</span>
                     <span class="island-tag">Home</span>
-                    <span class="island-chevron" aria-hidden="true">▾</span>
+                    <span class="island-chevron" aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                    </span>
                 </button>
-                <button class="island-arrow" id="island-next" data-dir="next" aria-label="Next Section">→</button>
+                <button type="button" class="island-arrow" id="island-next" data-dir="next" aria-label="Next Section">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
             </div>
         </nav>
 
@@ -416,16 +722,22 @@
     <!-- ========================================
          IN-WINDOW TRAY 1: MUSIC OS
          ======================================== -->
-    <div class="tray-overlay" id="tray-music" aria-hidden="true">
+    <div class="tray-overlay" id="tray-music" aria-hidden="true" inert style="display: none;">
         <div class="tray-scrim" data-close-tray></div>
-        <div class="tray-modal" role="dialog" aria-modal="true">
+        <div class="tray-modal" role="dialog" aria-modal="true" aria-labelledby="tray-music-title" tabindex="-1">
             <div class="tray-header">
                 <div class="tray-brand">
-                    <span class="tray-badge">AUDIO OS</span>
-                    <span class="tray-subtitle">Curated Flow State Sound Architecture</span>
+                    <span class="tray-badge" id="tray-music-title">Music OS</span>
+                    <span class="tray-subtitle">Curated Flow State Sound Architecture (UI Demo)</span>
                 </div>
                 <div class="tray-controls">
-                    <button class="tray-close-btn" data-close-tray aria-label="Close dialog">✕</button>
+                    <button type="button" class="tray-close-btn" data-close-tray aria-label="Close Music Player dialog">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -440,51 +752,56 @@
 
                     <div class="music-view">
                         <div class="music-banner">
-                            <img src="https://picsum.photos/300/300?random=11" alt="Album Cover"
+                            <img src="https://picsum.photos/300/300?random=11" alt="Playlist cover art"
                                 class="music-banner-img" id="music-active-cover" />
                             <div class="banner-meta">
-                                <span class="banner-tag" id="music-active-tag">FEATURED MIX</span>
+                                <span class="banner-tag" id="music-active-tag">HIGH VELOCITY</span>
                                 <h3 class="banner-title" id="music-active-title">Top 50 · Global</h3>
                                 <p class="banner-desc" id="music-active-desc">Realtime pulse of global electronic
                                     rhythms and synthesized melodies.</p>
                             </div>
                         </div>
 
-                        <table class="music-table">
-                            <thead>
-                                <tr>
-                                    <th>#</th>
-                                    <th>Track</th>
-                                    <th>Artist</th>
-                                    <th>Duration</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody id="music-song-queue">
-                                <!-- Populated dynamically by JS -->
-                            </tbody>
-                        </table>
+                        <div class="music-table-wrap">
+                            <table class="music-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Track</th>
+                                        <th>Artist</th>
+                                        <th>Duration</th>
+                                        <th><span class="sr-only">Play</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="music-song-queue">
+                                    <!-- Populated dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div class="music-player-bar">
                 <div class="player-left">
-                    <div class="player-vinyl" id="player-disc"></div>
-                    <div>
+                    <div class="player-vinyl" id="player-disc" aria-hidden="true"></div>
+                    <div class="player-meta">
                         <div class="player-title" id="player-now-title">Liquid Frequency</div>
                         <div class="player-artist" id="player-now-artist">Vansh Khanna</div>
                     </div>
                 </div>
 
                 <div class="player-center">
-                    <button class="player-ctrl-btn player-main-btn" id="player-play-btn"
-                        aria-label="Toggle playback">▶</button>
-                    <div class="player-scrubber-track" id="player-scrubber">
+                    <button type="button" class="player-ctrl-btn player-main-btn" id="player-play-btn"
+                        aria-label="Play preview">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6 3 20 12 6 21 6 3" />
+                        </svg>
+                    </button>
+                    <div class="player-scrubber-track" id="player-scrubber" aria-hidden="true">
                         <div class="player-scrubber-fill" id="player-progress"></div>
                     </div>
-                    <span style="font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.6);"
-                        id="player-current-time">0:00</span>
+                    <span class="player-time-readout" id="player-current-time">0:00</span>
                 </div>
             </div>
         </div>
@@ -493,30 +810,45 @@
     <!-- ========================================
          IN-WINDOW TRAY 2: VISUAL SPACE (VASHAYA)
          ======================================== -->
-    <div class="tray-overlay" id="tray-visual" aria-hidden="true">
+    <div class="tray-overlay" id="tray-visual" aria-hidden="true" inert style="display: none;">
         <div class="tray-scrim" data-close-tray></div>
-        <div class="tray-modal" role="dialog" aria-modal="true">
+        <div class="tray-modal" role="dialog" aria-modal="true" aria-labelledby="tray-visual-title" tabindex="-1">
             <div class="tray-header">
                 <div class="tray-brand">
-                    <span class="tray-badge"
-                        style="background: #E11D48; color: #ffffff; border-color: rgba(255,255,255,0.3);">VASHAYA
-                        GALLERY</span>
-                    <span class="tray-subtitle">Curated Photographic Studies · India Archive</span>
+                    <span class="tray-badge badge-crimson" id="tray-visual-title">VASHAYA GALLERY</span>
+                    <span class="tray-subtitle">Visual OS · Curated Photographic Studies</span>
                 </div>
                 <div class="tray-controls">
-                    <a href="index2.html" target="_blank" rel="noopener noreferrer" class="tray-ext-btn"
-                        style="background: rgba(225, 29, 72, 0.2); border-color: #E11D48; color: #ffffff; font-weight: 700;">Open
-                        Full Gallery Interface ↗</a>
-                    <button class="tray-close-btn" data-close-tray aria-label="Close dialog">✕</button>
+                    <a href="index2.html" target="_blank" rel="noopener noreferrer"
+                        class="tray-ext-btn tray-ext-crimson">
+                        <span>Full Gallery</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                    <button type="button" class="tray-close-btn" data-close-tray aria-label="Close Visual Space dialog">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
                 </div>
             </div>
 
-            <div class="gallery-tabs-bar" id="gallery-category-tabs">
-                <button class="gallery-tab active" data-category="nature">Nature & Botany</button>
-                <button class="gallery-tab" data-category="night">Nocturnes & Dusk</button>
-                <button class="gallery-tab" data-category="landscape">Landscapes</button>
-                <button class="gallery-tab" data-category="eclectic">Eclectic Studies</button>
-                <button class="gallery-tab" data-category="all">Complete Archive</button>
+            <div class="gallery-tabs-bar" id="gallery-category-tabs" role="tablist" aria-label="Gallery categories">
+                <button type="button" class="gallery-tab active" data-category="nature" role="tab"
+                    aria-selected="true">Nature &amp; Botany</button>
+                <button type="button" class="gallery-tab" data-category="night" role="tab"
+                    aria-selected="false">Nocturnes &amp; Dusk</button>
+                <button type="button" class="gallery-tab" data-category="landscape" role="tab"
+                    aria-selected="false">Landscapes</button>
+                <button type="button" class="gallery-tab" data-category="eclectic" role="tab"
+                    aria-selected="false">Eclectic Studies</button>
+                <button type="button" class="gallery-tab" data-category="all" role="tab" aria-selected="false">Complete
+                    Archive</button>
             </div>
 
             <div class="gallery-masonry" id="visual-photo-grid">
@@ -528,18 +860,32 @@
     <!-- ========================================
          IN-WINDOW TRAY 3: CAR PRICE PREDICTOR
          ======================================== -->
-    <div class="tray-overlay" id="tray-car" aria-hidden="true">
+    <div class="tray-overlay" id="tray-car" aria-hidden="true" inert style="display: none;">
         <div class="tray-scrim" data-close-tray></div>
-        <div class="tray-modal" role="dialog" aria-modal="true">
+        <div class="tray-modal" role="dialog" aria-modal="true" aria-labelledby="tray-car-title" tabindex="-1">
             <div class="tray-header">
                 <div class="tray-brand">
-                    <span class="tray-badge">MACHINE LEARNING</span>
-                    <span class="tray-subtitle">Car Resale Valuation Engine · Tuned SVR (RBF) + 9-Feature Hybrid</span>
+                    <span class="tray-badge badge-amber-solid" id="tray-car-title">USED-CAR VALUATION</span>
+                    <span class="tray-subtitle">Tuned SVR (RBF) · 12 → 9 Feature Reduction · 55/55 PyTest Passed</span>
                 </div>
                 <div class="tray-controls">
                     <a href="https://car-price-predictor-3lyf.onrender.com" target="_blank" rel="noopener noreferrer"
-                        class="tray-ext-btn">Live Cloud App ↗</a>
-                    <button class="tray-close-btn" data-close-tray aria-label="Close dialog">✕</button>
+                        class="tray-ext-btn">
+                        <span>Live Cloud App</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                    <button type="button" class="tray-close-btn" data-close-tray
+                        aria-label="Close Car Price Predictor dialog">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -549,15 +895,21 @@
                     <div class="car-inputs-card">
                         <div class="input-block">
                             <div class="input-header-row">
-                                <span class="input-lbl">Manufacturer</span>
+                                <span class="input-lbl">Manufacturer (Representative Model)</span>
                             </div>
                             <div class="chips-row" id="car-brand-pills">
-                                <button class="choice-chip active" data-mult="1.3">Toyota</button>
-                                <button class="choice-chip" data-mult="1.15">Honda</button>
-                                <button class="choice-chip" data-mult="1.0">Hyundai</button>
-                                <button class="choice-chip" data-mult="1.9">BMW</button>
-                                <button class="choice-chip" data-mult="2.1">Mercedes</button>
-                                <button class="choice-chip" data-mult="2.0">Audi</button>
+                                <button type="button" class="choice-chip active" data-brand="Toyota"
+                                    data-model="Innova Crysta" data-mult="1.3">Toyota</button>
+                                <button type="button" class="choice-chip" data-brand="Honda" data-model="City"
+                                    data-mult="1.15">Honda</button>
+                                <button type="button" class="choice-chip" data-brand="Hyundai" data-model="Creta"
+                                    data-mult="1.0">Hyundai</button>
+                                <button type="button" class="choice-chip" data-brand="BMW" data-model="3 Series"
+                                    data-mult="1.9">BMW</button>
+                                <button type="button" class="choice-chip" data-brand="Mercedes-Benz"
+                                    data-model="C-Class" data-mult="2.1">Mercedes</button>
+                                <button type="button" class="choice-chip" data-brand="Audi" data-model="A4"
+                                    data-mult="2.0">Audi</button>
                             </div>
                         </div>
 
@@ -566,16 +918,19 @@
                                 <span class="input-lbl">Fuel Type</span>
                             </div>
                             <div class="chips-row" id="car-fuel-pills">
-                                <button class="choice-chip active" data-mult="1.0">Petrol</button>
-                                <button class="choice-chip" data-mult="1.08">Diesel</button>
-                                <button class="choice-chip" data-mult="0.88">CNG</button>
-                                <button class="choice-chip" data-mult="1.25">Electric</button>
+                                <button type="button" class="choice-chip active" data-fuel="Petrol"
+                                    data-mult="1.0">Petrol</button>
+                                <button type="button" class="choice-chip" data-fuel="Diesel"
+                                    data-mult="1.08">Diesel</button>
+                                <button type="button" class="choice-chip" data-fuel="CNG" data-mult="0.88">CNG</button>
+                                <button type="button" class="choice-chip" data-fuel="Electric"
+                                    data-mult="1.25">Electric</button>
                             </div>
                         </div>
 
                         <div class="input-block">
                             <div class="input-header-row">
-                                <span class="input-lbl">Registration Year</span>
+                                <label for="slider-year" class="input-lbl">Registration Year</label>
                                 <span class="input-live-val" id="val-year-display">2021</span>
                             </div>
                             <input type="range" min="2010" max="2025" value="2021" class="clean-slider"
@@ -584,46 +939,202 @@
 
                         <div class="input-block">
                             <div class="input-header-row">
-                                <span class="input-lbl">Odometer Reading</span>
+                                <label for="slider-km" class="input-lbl">Odometer Reading</label>
                                 <span class="input-live-val"><span id="val-km-display">42,000</span> km</span>
                             </div>
                             <input type="range" min="5000" max="180000" step="1000" value="42000" class="clean-slider"
                                 id="slider-km" />
+                        </div>
+
+                        <!-- Validation Metrics Strip -->
+                        <div class="car-metrics-strip" aria-label="Model Validation Benchmarks">
+                            <div class="metric-chip">
+                                <span class="metric-lbl">5-Fold CV R²</span>
+                                <strong class="metric-val">84.45%</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Untouched Test R²</span>
+                                <strong class="metric-val">91.14%</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Test MAE / MAPE</span>
+                                <strong class="metric-val">₹84,283 · 16.27%</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">GroupKFold CV R²</span>
+                                <strong class="metric-val">76.27%</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Train–CV Gap</span>
+                                <strong class="metric-val">3.13%</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Feature Reduction</span>
+                                <strong class="metric-val">12 → 9 Features</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Automated Tests</span>
+                                <strong class="metric-val">55/55 PyTest Passed</strong>
+                            </div>
+                            <div class="metric-chip">
+                                <span class="metric-lbl">Dataset Scope</span>
+                                <strong class="metric-val">6,935 CarDekho</strong>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Valuation Result -->
                     <div class="car-result-card">
                         <div>
-                            <span class="result-badge">ESTIMATED MARKET VALUE</span>
+                            <div class="result-head-row">
+                                <span class="result-badge" id="car-api-badge">Client-Side Approximation</span>
+                            </div>
                             <div class="price-box">
                                 <span class="price-currency">₹</span>
-                                <span class="price-num" id="car-estimated-price">14.85</span>
-                                <span
-                                    style="font-size: 1.2rem; font-weight: 800; color: rgba(255,255,255,0.7);">Lakh</span>
-                                <p class="price-caption">Calculated via Tuned SVR (RBF, 9 Reduced Features) + Depreciation Curve</p>
+                                <span class="price-num" id="car-estimated-price">9.79</span>
+                                <span class="price-unit">Lakh</span>
+                                <p class="price-caption" id="car-api-note">Instant client-side valuation preview. Direct
+                                    browser requests to the Render backend are restricted by cross-origin CORS; open the
+                                    live Render app below for full 9-feature Tuned SVR inference (free-tier cold start
+                                    takes ~15–30s).</p>
                             </div>
 
                             <div class="telemetry-list">
                                 <div class="telemetry-row">
                                     <span>Model Framework:</span>
-                                    <strong>SVR (RBF) + Pipeline</strong>
+                                    <strong>SVR (RBF) + Leak-Free Pipeline</strong>
                                 </div>
                                 <div class="telemetry-row">
                                     <span>5-Fold CV / Test R²:</span>
-                                    <strong>84.5% CV · 91.1% Test</strong>
+                                    <strong>84.45% CV · 91.14% Test</strong>
                                 </div>
                                 <div class="telemetry-row">
-                                    <span>Host Environment:</span>
-                                    <strong>Render Cloud (Python)</strong>
+                                    <span>MAE / GroupKFold:</span>
+                                    <strong>₹84,283 · 76.27% GKF</strong>
+                                </div>
+                                <div class="telemetry-row">
+                                    <span>Generalization / Tests:</span>
+                                    <strong>3.13% Gap · 55/55 PyTest</strong>
                                 </div>
                             </div>
                         </div>
 
-                        <a href="https://car-price-predictor-3lyf.onrender.com" target="_blank"
-                            rel="noopener noreferrer" class="launch-btn">
-                            <span>Open Full Cloud Application</span>
-                            <span>↗</span>
+                        <div class="car-actions-stack">
+                            <a href="https://car-price-predictor-3lyf.onrender.com" target="_blank"
+                                rel="noopener noreferrer" class="launch-btn">
+                                <span>Open Live Render Model</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artifacts & Deliverables Bar (Rubric 5/5) -->
+                <div class="artifacts-bar" aria-label="Artifacts and Deliverables">
+                    <div class="artifacts-bar-header">
+                        <div>
+                            <span class="artifacts-eyebrow">Artifacts &amp; Deliverables</span>
+                            <h3 class="artifacts-heading">Research, Engineering &amp; Presentation Evidence</h3>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1cQvZmDXyOMdVc5RIxdNOQq8PoS2sa5xQ?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifacts-folder-link">
+                            <span>All Deliverables Folder</span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="7" y1="17" x2="17" y2="7" />
+                                <polyline points="7 7 17 7 17 17" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="artifacts-grid">
+                        <a href="https://drive.google.com/file/d/1jJsMNxUBCjOWnbHIMUoklg8Ay7azYPqU/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">A3 Academic Poster (PDF)</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">System Synthesis &amp; Visual Communication</span>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/1FAA7DVlWZYKhg4W2FTl3mFcXa7K5wMO3/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">19-Slide Presentation (PPTX)</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">ML Architecture &amp; Stakeholder Briefing</span>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/1ZfeXm7N9gB-wodPmBbR2dxiAUPqhuPpF/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">GridSearchCV &amp; Correlation Workbook (XLSX)</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">Feature Reduction (12 → 9) &amp; Hyperparameter Tuning</span>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/1w5_F0rfv5-3q5LwGuIk-G1PZ5HART-ml/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">Technical Project Report (DOCX)</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">Zero-Leakage Methodology &amp; Evaluation</span>
+                        </a>
+
+                        <a href="https://drive.google.com/file/d/154iwAmu-TPZkRbIDwqZIUo11eqCy6P8S/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">Colab / Jupyter Notebook (.ipynb)</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">Reproducible ML Pipeline</span>
+                        </a>
+
+                        <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                            class="artifact-card">
+                            <div class="artifact-card-top">
+                                <span class="artifact-title">GitHub Repo</span>
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7" />
+                                    <polyline points="7 7 17 7 17 17" />
+                                </svg>
+                            </div>
+                            <span class="artifact-tag">Production Deployment &amp; 55/55 PyTest</span>
                         </a>
                     </div>
                 </div>
@@ -634,16 +1145,24 @@
     <!-- ========================================
          IN-WINDOW TRAY 4: PORTFOLIO SYSTEM
          ======================================== -->
-    <div class="tray-overlay" id="tray-system" aria-hidden="true">
+    <div class="tray-overlay" id="tray-system" aria-hidden="true" inert style="display: none;">
         <div class="tray-scrim" data-close-tray></div>
-        <div class="tray-modal" role="dialog" aria-modal="true">
+        <div class="tray-modal tray-modal-compact" role="dialog" aria-modal="true" aria-labelledby="tray-system-title"
+            tabindex="-1">
             <div class="tray-header">
                 <div class="tray-brand">
-                    <span class="tray-badge">SYSTEM CORE</span>
-                    <span class="tray-subtitle">Runtime Telemetry & Performance Architecture</span>
+                    <span class="tray-badge" id="tray-system-title">SYSTEM CORE</span>
+                    <span class="tray-subtitle">Runtime Telemetry &amp; Performance Architecture</span>
                 </div>
                 <div class="tray-controls">
-                    <button class="tray-close-btn" data-close-tray aria-label="Close dialog">✕</button>
+                    <button type="button" class="tray-close-btn" data-close-tray
+                        aria-label="Close Portfolio System dialog">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
                 </div>
             </div>
 
@@ -660,30 +1179,29 @@
 
                     <div class="inspector-card">
                         <div class="inspector-header">
-                            <span class="inspector-title">Active Viewport Width</span>
+                            <span class="inspector-title">Active Viewport</span>
                             <span class="inspector-val" id="telemetry-viewport">-- px</span>
                         </div>
-                        <p class="inspector-desc">Adaptive cinematic layout supporting mobile Dynamic Island and desktop
-                            dock navigation.</p>
+                        <p class="inspector-desc">Adaptive responsive layout across desktop dock navigation and mobile
+                            Dynamic Island.</p>
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-header">
                             <span class="inspector-title">Navigation Architecture</span>
-                            <span class="inspector-val">Dynamic Island</span>
+                            <span class="inspector-val" id="telemetry-nav-mode">Dock + Island</span>
                         </div>
-                        <p class="inspector-desc">Morphing fluid capsule navigation with organic spring physics and
-                            thumb-friendly controls.</p>
+                        <p class="inspector-desc">Interactive desktop scroll rail paired with a thumb-friendly mobile
+                            capsule switcher.</p>
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-header">
-                            <span class="inspector-title">Keyboard Navigation</span>
-                            <span class="inspector-val">Active</span>
+                            <span class="inspector-title">Keyboard &amp; Focus Safety</span>
+                            <span class="inspector-val">WCAG AA</span>
                         </div>
-                        <p class="inspector-desc">Press <kbd
-                                style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:2px 6px; border-radius:4px;">Esc</kbd>
-                            at any time to instantly dismiss active trays or lightbox.</p>
+                        <p class="inspector-desc">Press <kbd class="kbd-chip">Esc</kbd> anytime to dismiss trays,
+                            lightbox, or mobile nav and restore focus.</p>
                     </div>
                 </div>
             </div>
@@ -691,18 +1209,80 @@
     </div>
 
     <!-- ========================================
+         IN-WINDOW TRAY 5: CERTIFICATES (LIVE DRIVE ARCHIVE)
+         ======================================== -->
+    <div class="tray-overlay" id="tray-certificates" aria-hidden="true" inert style="display: none;">
+        <div class="tray-scrim" data-close-tray></div>
+        <div class="tray-modal" role="dialog" aria-modal="true" aria-labelledby="tray-certs-title" tabindex="-1">
+            <div class="tray-header">
+                <div class="tray-brand">
+                    <span class="tray-badge badge-violet-solid" id="tray-certs-title">CERTIFICATES ARCHIVE</span>
+                    <span class="tray-subtitle">Live Auto-Updating Google Drive Folder</span>
+                </div>
+                <div class="tray-controls">
+                    <div class="certs-view-toggle" role="group" aria-label="Expanded certificates view layout">
+                        <button type="button" class="certs-toggle-btn active" data-cert-target="tray-certs-frame" data-cert-view="grid" aria-pressed="true">Grid</button>
+                        <button type="button" class="certs-toggle-btn" data-cert-target="tray-certs-frame" data-cert-view="list" aria-pressed="false">List</button>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7?usp=sharing" target="_blank" rel="noopener noreferrer" class="tray-ext-btn">
+                        <span>Open Drive</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
+                    <button type="button" class="tray-close-btn" data-close-tray aria-label="Close Certificates dialog">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="certs-modal-body">
+                <iframe
+                    id="tray-certs-frame"
+                    class="certs-drive-frame"
+                    data-src="https://drive.google.com/embeddedfolderview?id=1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7#grid"
+                    title="Vansh Khanna Expanded Certificates Archive — Google Drive"
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
          FULLSCREEN LIGHTBOX
          ======================================== -->
-    <div class="lightbox-modal" id="lightbox" aria-hidden="true">
+    <div class="lightbox-modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox"
+        aria-hidden="true" inert style="display: none;">
         <div class="lightbox-scrim" id="lightbox-backdrop"></div>
-        <div class="lightbox-box">
-            <button class="lightbox-ctrl-btn lb-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+        <div class="lightbox-box" tabindex="-1">
+            <button type="button" class="lightbox-ctrl-btn lb-prev" id="lightbox-prev" aria-label="Previous image">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
             <img src="" alt="Selected visual" class="lightbox-photo" id="lightbox-img" />
-            <button class="lightbox-ctrl-btn lb-next" id="lightbox-next" aria-label="Next image">›</button>
-            <div style="display: flex; gap: 12px; align-items: center;">
+            <button type="button" class="lightbox-ctrl-btn lb-next" id="lightbox-next" aria-label="Next image">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
+            <div class="lightbox-footer-row">
                 <span class="lightbox-tag" id="lightbox-caption">Visual Study</span>
-                <button class="lightbox-tag" id="lightbox-close"
-                    style="cursor: pointer; background: rgba(255,255,255,0.25);">✕ Close</button>
+                <button type="button" class="lightbox-tag lightbox-close-pill" id="lightbox-close"
+                    aria-label="Close lightbox">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    <span>Close</span>
+                </button>
             </div>
         </div>
     </div>
@@ -711,25 +1291,7 @@
          SCRIPTS
          ======================================== -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="portfolio.js?v=20261116_perf_gallery_v22"></script>
-    <script>
-        // Automatic runtime optimizer: Guarantees optimized thumbnails even if browser caches old JS
-        document.addEventListener('DOMContentLoaded', () => {
-            const grid = document.getElementById('visual-photo-grid');
-            if (grid) {
-                const optimize = () => {
-                    grid.querySelectorAll('img.gallery-img').forEach(img => {
-                        if (img.src && img.src.includes('cloudinary.com') && !img.src.includes('w_500')) {
-                            img.src = img.src.replace('/upload/', '/upload/f_auto,q_auto,w_500,c_scale/');
-                            img.decoding = 'async';
-                        }
-                    });
-                };
-                optimize();
-                new MutationObserver(optimize).observe(grid, { childList: true, subtree: true });
-            }
-        });
-    </script>
+    <script src="portfolio.js?v=20261208_eportfolio_v28"></script>
 
 </body>
 
