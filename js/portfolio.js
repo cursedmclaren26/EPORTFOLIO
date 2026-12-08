@@ -174,13 +174,12 @@ function goToSection(index, options = {}) {
     const activeTray = document.querySelector('.tray-overlay.active');
     if (activeTray) closeTray(activeTray.id);
 
-    state.currentSection = index;
+    const prevSec = document.querySelector('.section.active');
+    const prevIdx = prevSec ? Array.from(DOM.sections).indexOf(prevSec) : -1;
 
-    DOM.sections.forEach((sec, i) => {
-        const isTarget = i === index;
-        sec.classList.toggle('active', isTarget);
-        sec.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
-    });
+    state.routeToken = (state.routeToken || 0) + 1;
+    const token = state.routeToken;
+    state.currentSection = index;
 
     updateDockActive();
 
@@ -195,23 +194,54 @@ function goToSection(index, options = {}) {
         }
     }
 
-    // Lazy-load Drive certificates iframe only when Education view is opened
-    if (index === 3) {
-        const certFrame = document.getElementById('certs-drive-frame');
-        if (certFrame && !certFrame.getAttribute('src') && certFrame.dataset.src) {
-            certFrame.setAttribute('src', certFrame.dataset.src);
+    const activateNext = (shouldFadeIn) => {
+        if (token !== state.routeToken) return;
+
+        DOM.sections.forEach((sec, i) => {
+            const isTarget = i === index;
+            sec.classList.toggle('active', isTarget);
+            sec.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+            const p = sec.querySelector('.hero-content, .glass-panel');
+            if (p && typeof gsap !== 'undefined') {
+                gsap.killTweensOf(p);
+                if (!isTarget) gsap.set(p, { clearProps: 'opacity,transform' });
+            }
+        });
+
+        // Lazy-load Drive certificates iframe only when Education view is opened
+        if (index === 3) {
+            const certFrame = document.getElementById('certs-drive-frame');
+            if (certFrame && !certFrame.getAttribute('src') && certFrame.dataset.src) {
+                certFrame.setAttribute('src', certFrame.dataset.src);
+            }
         }
-    }
 
-    window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo({ top: 0, behavior: 'instant' });
 
-    const activePanel = DOM.sections[index]?.querySelector('.hero-content, .glass-panel');
-    if (animate && activePanel && typeof gsap !== 'undefined') {
-        gsap.killTweensOf(activePanel);
-        gsap.fromTo(activePanel,
-            { opacity: 0, y: 12 },
-            { opacity: 1, y: 0, duration: 0.28, ease: 'expo.out' }
-        );
+        const activePanel = DOM.sections[index]?.querySelector('.hero-content, .glass-panel');
+        if (shouldFadeIn && activePanel && typeof gsap !== 'undefined') {
+            gsap.fromTo(activePanel,
+                { opacity: 0, y: 14, scale: 0.988 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: 'expo.out', clearProps: 'transform' }
+            );
+        }
+    };
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prevPanel = prevSec?.querySelector('.hero-content, .glass-panel');
+
+    if (animate && !reducedMotion && prevSec && prevIdx !== index && prevPanel && typeof gsap !== 'undefined') {
+        gsap.killTweensOf(prevPanel);
+        gsap.to(prevPanel, {
+            opacity: 0,
+            y: -10,
+            scale: 0.988,
+            duration: 0.18,
+            ease: 'power2.in',
+            onComplete: () => activateNext(true)
+        });
+    } else {
+        activateNext(animate && !reducedMotion);
     }
 }
 
