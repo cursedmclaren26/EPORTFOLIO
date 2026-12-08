@@ -249,6 +249,12 @@ button {
     align-items: center;
     gap: 14px;
     min-width: 0;
+    min-height: 44px;
+}
+
+.header-brand-link {
+    text-decoration: none;
+    cursor: pointer;
 }
 
 .brand-badge-mini {
@@ -265,6 +271,12 @@ button {
     justify-content: center;
     letter-spacing: -0.02em;
     border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 0.2s var(--ease-out), background 0.2s;
+}
+
+.header-brand-link:hover .brand-badge-mini {
+    transform: scale(1.06);
+    background: #1D4ED8;
 }
 
 .logo {

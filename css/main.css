@@ -311,6 +311,34 @@ button {
     mix-blend-mode: difference;
 }
 
+.header-brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-home-vk {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 0.76rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.02em;
+    transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s;
+}
+
+.header-home-vk:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: scale(1.06);
+}
+
 .logo {
     font-size: 0.7rem;
     font-weight: 500;

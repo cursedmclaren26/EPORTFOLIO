@@ -286,7 +286,7 @@ function initCursor() {
     });
 
     // Cursor states
-    $$('.dock-item, .flyout-link, .hero-arrow, .modal-close, .gallery-close, .contact-card').forEach(el => {
+    $$('.dock-item, .flyout-link, .hero-arrow, .modal-close, .gallery-close, .contact-card, .header-home-vk').forEach(el => {
         el.addEventListener('mouseenter', () => DOM.cursor.classList.add('link'));
         el.addEventListener('mouseleave', () => DOM.cursor.classList.remove('link'));
     });

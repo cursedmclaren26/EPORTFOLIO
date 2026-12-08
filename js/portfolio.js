@@ -167,6 +167,11 @@ function initNavigation() {
 function goToSection(index) {
     if (index < 0 || index >= SECTIONS.length) return;
 
+    const lb = document.getElementById('lightbox');
+    if (lb && lb.classList.contains('active')) closeLightbox();
+    const activeTray = document.querySelector('.tray-overlay.active');
+    if (activeTray) closeTray(activeTray.id);
+
     state.scrollSpyLockUntil = Date.now() + 750;
     state.currentSection = index;
     updateDockActive();
