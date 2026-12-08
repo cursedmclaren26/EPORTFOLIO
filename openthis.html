@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet" />
 
-    <link rel="stylesheet" href="portfolio.css?v=20261208_eportfolio_v29" />
+    <link rel="stylesheet" href="portfolio.css?v=20261208_eportfolio_v30" />
 </head>
 
 <body>
@@ -58,7 +58,7 @@
 
         <!-- HEADER -->
         <header class="header">
-            <a href="#section-home" class="header-left header-brand-link" data-nav-target="0" aria-label="Vansh Khanna — Go to Home">
+            <a href="#home" class="header-left header-brand-link" data-nav-target="0" aria-label="Vansh Khanna — Go to Home">
                 <span class="brand-badge-mini" aria-hidden="true">VK</span>
                 <div>
                     <div class="logo">VANSH KHANNA</div>
@@ -196,16 +196,16 @@
                     </div>
                 </div>
 
-                <!-- DOWNWARD SCROLL INDICATOR -->
+                <!-- NEXT VIEW CUE -->
                 <div class="hero-scroll-cue" id="hero-scroll-cue">
-                    <a href="#section-about" class="scroll-cue-link" data-nav-target="1"
-                        aria-label="Scroll to explore About section">
-                        <span class="scroll-cue-text">Scroll to explore</span>
+                    <a href="#about" class="scroll-cue-link" data-nav-target="1"
+                        aria-label="Next: About section">
+                        <span class="scroll-cue-text">Next: About</span>
                         <div class="scroll-cue-arrow-pill" aria-hidden="true">
                             <svg class="scroll-cue-svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="12" y1="5" x2="12" y2="19"></line>
-                                <polyline points="19 12 12 19 5 12"></polyline>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
                             </svg>
                         </div>
                     </a>
@@ -215,7 +215,7 @@
             <!-- ========================================
                  SECTION: ABOUT (SPICY BENTO)
                  ======================================== -->
-            <section class="section" id="section-about" aria-labelledby="about-heading">
+            <section class="section" id="section-about" aria-labelledby="about-heading" aria-hidden="true">
                 <div class="glass-panel">
                     <div class="section-meta-row">
                         <p class="section-eyebrow">01 // Identity &amp; Philosophy</p>
@@ -282,13 +282,17 @@
                             </ul>
                         </div>
                     </div>
+                    <div class="page-pager">
+                        <button type="button" class="pager-btn" data-nav-target="0">← Home</button>
+                        <button type="button" class="pager-btn pager-next" data-nav-target="2">Next: Selected Works →</button>
+                    </div>
                 </div>
             </section>
 
             <!-- ========================================
                  SECTION: PROJECTS (INTERACTIVE ENGINES & BUILD LOG)
                  ======================================== -->
-            <section class="section" id="section-projects" aria-labelledby="projects-heading">
+            <section class="section" id="section-projects" aria-labelledby="projects-heading" aria-hidden="true">
                 <div class="glass-panel">
                     <div class="section-meta-row">
                         <p class="section-eyebrow">02 // Interactive Engines &amp; Deliverables</p>
@@ -398,13 +402,17 @@
                             </div>
                         </article>
                     </div>
+                    <div class="page-pager">
+                        <button type="button" class="pager-btn" data-nav-target="1">← About</button>
+                        <button type="button" class="pager-btn pager-next" data-nav-target="3">Next: Education &amp; Certificates →</button>
+                    </div>
                 </div>
             </section>
 
             <!-- ========================================
                  SECTION: EDUCATION, EXPERIENCE & CERTIFICATES
                  ======================================== -->
-            <section class="section" id="section-education" aria-labelledby="education-heading">
+            <section class="section" id="section-education" aria-labelledby="education-heading" aria-hidden="true">
                 <div class="glass-panel">
                     <div class="section-meta-row">
                         <p class="section-eyebrow">03 // Academic Journey, Leadership &amp; Credentials</p>
@@ -519,12 +527,15 @@
                             <iframe
                                 id="certs-drive-frame"
                                 class="certs-drive-frame"
-                                src="https://drive.google.com/embeddedfolderview?id=1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7#grid"
+                                data-src="https://drive.google.com/embeddedfolderview?id=1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7#grid"
                                 title="Vansh Khanna Certificates — Live Google Drive Folder Preview"
-                                loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                             ></iframe>
                         </div>
+                    </div>
+                    <div class="page-pager">
+                        <button type="button" class="pager-btn" data-nav-target="2">← Selected Works</button>
+                        <button type="button" class="pager-btn pager-next" data-nav-target="4">Next: Contact →</button>
                     </div>
                 </div>
             </section>
@@ -532,7 +543,7 @@
             <!-- ========================================
                  SECTION: CONTACT
                  ======================================== -->
-            <section class="section" id="section-contact" aria-labelledby="contact-heading">
+            <section class="section" id="section-contact" aria-labelledby="contact-heading" aria-hidden="true">
                 <div class="glass-panel">
                     <div class="section-meta-row">
                         <p class="section-eyebrow">04 // Connect &amp; Collaborate</p>
@@ -615,6 +626,10 @@
                             </div>
                             <span class="contact-main-value">View / Download PDF</span>
                         </a>
+                    </div>
+                    <div class="page-pager">
+                        <button type="button" class="pager-btn" data-nav-target="3">← Education &amp; Certificates</button>
+                        <button type="button" class="pager-btn pager-next" data-nav-target="0">Back to Home ↑</button>
                     </div>
                 </div>
             </section>
@@ -1291,7 +1306,7 @@
          SCRIPTS
          ======================================== -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="portfolio.js?v=20261208_eportfolio_v29"></script>
+    <script src="portfolio.js?v=20261208_eportfolio_v30"></script>
 
 </body>
 

@@ -687,24 +687,72 @@ button {
 }
 
 /* ============================================
-   CONTENT SECTIONS
+   CONTENT SECTIONS (HASH-ROUTED PAGES)
    ============================================ */
 .section {
     position: relative;
     z-index: 10;
     width: 100%;
-    padding: 46px 140px 46px 40px;
+    padding: 96px 140px 36px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    scroll-margin-top: 78px;
+    min-height: calc(100vh - 96px);
 }
 
-#section-home {
-    min-height: 100vh;
-    padding-top: 102px;
-    padding-bottom: 84px;
+.section:not(.active) {
+    display: none !important;
+}
+
+#section-home.active {
+    min-height: calc(100vh - 82px);
+    padding-top: 96px;
+    padding-bottom: 36px;
+}
+
+.page-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pager-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s var(--ease-out);
+}
+
+.pager-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.pager-btn.pager-next {
+    background: rgba(250, 204, 21, 0.14);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #FACC15;
+}
+
+.pager-btn.pager-next:hover {
+    background: #FACC15;
+    color: #000000;
+    border-color: #FACC15;
 }
 
 /* ============================================
@@ -3015,13 +3063,15 @@ button {
     }
 
     .section {
-        padding: 36px 20px;
+        min-height: auto;
+        padding: 90px 20px 30px;
+        justify-content: flex-start;
     }
 
-    #section-home {
+    #section-home.active {
         min-height: auto;
         padding-top: 90px;
-        padding-bottom: 36px;
+        padding-bottom: 30px;
     }
 
     .glass-panel,
@@ -3135,11 +3185,11 @@ button {
     }
 
     .section {
-        padding: 26px 14px;
+        padding: 78px 14px 24px;
     }
 
-    #section-home {
-        padding-top: 80px;
+    #section-home.active {
+        padding-top: 78px;
         padding-bottom: 24px;
     }
 

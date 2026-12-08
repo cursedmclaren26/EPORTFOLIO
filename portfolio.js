@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initParallax();
     initNavigation();
     initIslandNav();
-    initScrollSpy();
+    initHashRouter();
     initTouch();
     initTrays();
     initMusicOS();
@@ -164,27 +164,54 @@ function initNavigation() {
     updateDockActive();
 }
 
-function goToSection(index) {
+function goToSection(index, options = {}) {
     if (index < 0 || index >= SECTIONS.length) return;
+
+    const { updateHash = true, animate = true } = options;
 
     const lb = document.getElementById('lightbox');
     if (lb && lb.classList.contains('active')) closeLightbox();
     const activeTray = document.querySelector('.tray-overlay.active');
     if (activeTray) closeTray(activeTray.id);
 
-    state.scrollSpyLockUntil = Date.now() + 750;
     state.currentSection = index;
+
+    DOM.sections.forEach((sec, i) => {
+        const isTarget = i === index;
+        sec.classList.toggle('active', isTarget);
+        sec.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+    });
+
     updateDockActive();
 
     if (DOM.navIsland && DOM.navIsland.classList.contains('expanded')) {
         toggleIsland(false);
     }
 
-    const targetSec = DOM.sections[index];
-    if (targetSec) {
-        const headerOffset = window.innerWidth <= 640 ? 68 : 78;
-        const targetTop = Math.max(0, targetSec.getBoundingClientRect().top + window.scrollY - headerOffset);
-        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    if (updateHash) {
+        const targetHash = `#${SECTIONS[index]}`;
+        if (window.location.hash !== targetHash) {
+            history.pushState(null, '', targetHash);
+        }
+    }
+
+    // Lazy-load Drive certificates iframe only when Education view is opened
+    if (index === 3) {
+        const certFrame = document.getElementById('certs-drive-frame');
+        if (certFrame && !certFrame.getAttribute('src') && certFrame.dataset.src) {
+            certFrame.setAttribute('src', certFrame.dataset.src);
+        }
+    }
+
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    const activePanel = DOM.sections[index]?.querySelector('.hero-content, .glass-panel');
+    if (animate && activePanel && typeof gsap !== 'undefined') {
+        gsap.killTweensOf(activePanel);
+        gsap.fromTo(activePanel,
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.28, ease: 'expo.out' }
+        );
     }
 }
 
@@ -201,61 +228,22 @@ function updateDockActive() {
     updateIslandState();
 }
 
-function initScrollSpy() {
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            if (Date.now() < state.scrollSpyLockUntil) return;
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.id.replace('section-', '');
-                    const idx = SECTIONS.indexOf(id);
-                    if (idx !== -1 && idx !== state.currentSection) {
-                        state.currentSection = idx;
-                        updateDockActive();
-                    }
-                }
-            });
-        }, {
-            root: null,
-            rootMargin: '-22% 0px -45% 0px',
-            threshold: [0.1, 0.35]
-        });
+function resolveHashIndex(hashStr) {
+    const clean = (hashStr || '').replace(/^#/, '').replace(/^section-/, '').toLowerCase();
+    const idx = SECTIONS.indexOf(clean);
+    return idx !== -1 ? idx : 0;
+}
 
-        DOM.sections.forEach(sec => observer.observe(sec));
-    }
+function initHashRouter() {
+    const initialIdx = resolveHashIndex(window.location.hash);
+    goToSection(initialIdx, { updateHash: false, animate: false });
 
-    let scrollTimer = null;
-    window.addEventListener('scroll', () => {
-        if (scrollTimer) return;
-        scrollTimer = setTimeout(() => {
-            scrollTimer = null;
-            if (Date.now() < state.scrollSpyLockUntil) return;
-
-            const scrollY = window.scrollY || window.pageYOffset;
-            const windowH = window.innerHeight;
-            const docH = document.documentElement.scrollHeight;
-
-            if (scrollY + windowH >= docH - 24) {
-                if (state.currentSection !== SECTIONS.length - 1) {
-                    state.currentSection = SECTIONS.length - 1;
-                    updateDockActive();
-                }
-                return;
-            }
-
-            let currentIdx = 0;
-            DOM.sections.forEach((sec, idx) => {
-                if (scrollY + windowH * 0.35 >= sec.offsetTop) {
-                    currentIdx = idx;
-                }
-            });
-
-            if (currentIdx !== state.currentSection) {
-                state.currentSection = currentIdx;
-                updateDockActive();
-            }
-        }, 60);
-    }, { passive: true });
+    window.addEventListener('hashchange', () => {
+        const idx = resolveHashIndex(window.location.hash);
+        if (idx !== state.currentSection) {
+            goToSection(idx, { updateHash: false, animate: true });
+        }
+    });
 }
 
 // ============================================
