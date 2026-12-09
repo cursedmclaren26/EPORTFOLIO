@@ -171,8 +171,231 @@ button {
     opacity: 0;
 }
 
+/* ============================================
+   INTRO / LOADING SEQUENCE
+   ============================================ */
 .intro {
-    display: none !important;
+    position: fixed;
+    inset: 0;
+    z-index: 95000;
+    background: var(--void);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+}
+
+.intro.is-done {
+    display: none;
+}
+
+.intro-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 15%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 15%, transparent 75%);
+    pointer-events: none;
+}
+
+.intro-diagonal {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        transparent 0%,
+        transparent 49.85%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 255, 255, 0.03) 50.25%,
+        transparent 56%);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.intro-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 520px;
+}
+
+.intro-monogram {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+}
+
+.intro-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    border: 1.5px dashed rgba(250, 204, 21, 0.45);
+    animation: introRingSpin 12s linear infinite;
+    opacity: 0;
+    transform: scale(0.7);
+}
+
+@keyframes introRingSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.intro-vk-badge {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    background: var(--bold-blue);
+    color: #ffffff;
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 14px 36px rgba(0, 82, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    opacity: 0;
+    transform: scale(0.72);
+}
+
+.intro-name-wrap {
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.intro-name span {
+    display: inline-block;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: #ffffff;
+    transform: translateY(115%);
+}
+
+.intro-roles-wrap {
+    overflow: hidden;
+    margin-bottom: 34px;
+}
+
+.intro-roles {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    transform: translateY(115%);
+}
+
+.intro-roles .accent-amber {
+    color: var(--text-amber);
+}
+
+.intro-roles .accent-rose {
+    color: var(--text-crimson);
+}
+
+.intro-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.intro-loader {
+    width: min(300px, 82vw);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.intro-loader-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.intro-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.intro-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-emerald);
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+.intro-percent {
+    font-variant-numeric: tabular-nums;
+    color: #ffffff;
+}
+
+.intro-progress {
+    width: 100%;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.intro-progress-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--bold-blue) 0%, var(--bold-amber) 55%, var(--text-crimson) 100%);
+}
+
+.intro-skip {
+    position: absolute;
+    bottom: max(26px, env(safe-area-inset-bottom));
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.36);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro {
+        display: none !important;
+    }
 }
 
 /* ============================================
@@ -2103,6 +2326,11 @@ button {
 .tray-ext-crimson {
     background: rgba(190, 18, 60, 0.35);
     border-color: #FB7185;
+}
+
+.tray-ext-blue {
+    background: rgba(0, 82, 255, 0.35);
+    border-color: #60A5FA;
 }
 
 .tray-close-btn {

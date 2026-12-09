@@ -78,7 +78,152 @@ document.addEventListener('DOMContentLoaded', () => {
     initCertificates();
     initTelemetry();
     startClock();
+    runIntro();
 });
+
+// ============================================
+// INTRO / LOADING SEQUENCE
+// ============================================
+let introTl = null;
+let introDone = false;
+
+function runIntro() {
+    const introEl = document.getElementById('portfolio-intro');
+    if (!introEl) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof gsap === 'undefined') {
+        introDone = true;
+        introEl.classList.add('is-done');
+        return;
+    }
+
+    const percentEl = document.getElementById('intro-percent');
+    const statusEl = document.getElementById('intro-status-text');
+    const counter = { val: 0 };
+
+    const onKeySkip = e => {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            skipIntro();
+        }
+    };
+
+    const cleanup = () => {
+        introEl.removeEventListener('click', skipIntro);
+        introEl.removeEventListener('touchstart', skipIntro);
+        document.removeEventListener('keydown', onKeySkip);
+    };
+
+    function finishIntro(immediate = false) {
+        if (introDone) return;
+        introDone = true;
+        cleanup();
+        if (immediate && introTl) introTl.kill();
+        introEl.classList.add('is-done');
+        revealAppAfterIntro();
+    }
+
+    function skipIntro() {
+        if (introDone) return;
+        finishIntro(true);
+    }
+
+    introEl.addEventListener('click', skipIntro);
+    introEl.addEventListener('touchstart', skipIntro, { passive: true });
+    document.addEventListener('keydown', onKeySkip);
+
+    const speed = isTouchDevice() ? 0.8 : 1;
+    introTl = gsap.timeline({
+        onComplete: () => finishIntro(false)
+    });
+
+    // 1. Diagonal hairline + VK badge & rotating precision ring
+    introTl.to('.intro-diagonal', { opacity: 1, duration: 0.4 * speed, ease: 'power2.out' }, 0);
+    introTl.to('.intro-vk-badge', {
+        opacity: 1,
+        scale: 1,
+        duration: 0.45 * speed,
+        ease: 'back.out(1.8)'
+    }, 0.06);
+    introTl.to('.intro-ring', {
+        opacity: 1,
+        scale: 1,
+        duration: 0.55 * speed,
+        ease: 'expo.out'
+    }, 0.12);
+
+    // 2. Name & role tags slide up
+    introTl.to('.intro-name span', {
+        y: 0,
+        duration: 0.65 * speed,
+        ease: EASE.out
+    }, 0.22 * speed);
+    introTl.to('.intro-roles', {
+        y: 0,
+        duration: 0.55 * speed,
+        ease: EASE.out
+    }, 0.34 * speed);
+
+    // 3. Telemetry bar + percentage readout
+    introTl.to('.intro-loader', {
+        opacity: 1,
+        y: 0,
+        duration: 0.35 * speed,
+        ease: 'power2.out'
+    }, 0.35 * speed);
+    introTl.to('.intro-skip', {
+        opacity: 1,
+        duration: 0.4 * speed,
+        ease: 'power2.out'
+    }, 0.45 * speed);
+
+    introTl.to('.intro-progress-bar', {
+        width: '100%',
+        duration: 1.15 * speed,
+        ease: 'power2.inOut'
+    }, 0.42 * speed);
+
+    introTl.to(counter, {
+        val: 100,
+        duration: 1.15 * speed,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+            const p = Math.round(counter.val);
+            if (percentEl) percentEl.textContent = `${String(p).padStart(2, '0')}%`;
+            if (statusEl) {
+                if (p >= 95) statusEl.textContent = 'SYSTEMS READY';
+                else if (p >= 45) statusEl.textContent = 'CALIBRATING UI';
+            }
+        }
+    }, 0.42 * speed);
+
+    // 4. Crisp exit curtain wipe
+    introTl.to(['.intro-center', '.intro-skip'], {
+        y: -18,
+        opacity: 0,
+        duration: 0.28 * speed,
+        ease: 'power3.in'
+    }, `+=${0.15 * speed}`);
+
+    introTl.to(introEl, {
+        clipPath: 'inset(0 0 100% 0)',
+        duration: 0.52 * speed,
+        ease: EASE.inOut
+    }, '-=0.1');
+}
+
+function revealAppAfterIntro() {
+    if (typeof gsap === 'undefined') return;
+    const activePanel = document.querySelector('.section.active .hero-content, .section.active .glass-panel');
+    if (activePanel) {
+        gsap.fromTo(
+            activePanel,
+            { opacity: 0, y: 18, scale: 0.985 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: EASE.out, clearProps: 'transform' }
+        );
+    }
+}
 
 // ============================================
 // SECTION NAVIGATION & SCROLL SPY
