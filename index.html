@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet" />
 
-    <link rel="stylesheet" href="portfolio.css?v=20261209_eportfolio_v32" />
+    <link rel="stylesheet" href="portfolio.css?v=20261209_eportfolio_v34" />
 </head>
 
 <body>
@@ -389,22 +389,36 @@
                             </button>
                         </article>
 
-                        <article class="project-card" data-card-tray="tray-system">
+                        <article class="project-card project-card-v2" data-card-tray="tray-system">
                             <div>
-                                <span class="project-year">2026 · Telemetry</span>
-                                <h3>Portfolio System</h3>
-                                <p>Runtime telemetry inspector tracking compositor frame targets, responsive viewport
-                                    state, and accessible keyboard navigation.</p>
+                                <span class="project-year">Ongoing Build · Flagship v2</span>
+                                <h3>Flagship Portfolio (v2)</h3>
+                                <p>Next-generation editorial portfolio currently under active build — featuring VK
+                                    intro, Lenis smooth scroll, 3D Devicon carousel, circular orbits, and ML/AI
+                                    inspectors.</p>
                             </div>
-                            <button type="button" class="project-badge badge-emerald" data-open-tray="tray-system">
-                                <span>Inspect System</span>
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
-                                    aria-hidden="true">
-                                    <line x1="7" y1="17" x2="17" y2="7" />
-                                    <polyline points="7 7 17 7 17 17" />
-                                </svg>
-                            </button>
+                            <div class="project-card-actions">
+                                <button type="button" class="project-badge badge-emerald" data-open-tray="tray-system">
+                                    <span>Expand Details</span>
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <polyline points="15 3 21 3 21 9" />
+                                        <polyline points="9 21 3 21 3 15" />
+                                        <line x1="21" y1="3" x2="14" y2="10" />
+                                        <line x1="3" y1="21" x2="10" y2="14" />
+                                    </svg>
+                                </button>
+                                <a href="v2/index.html" class="project-badge badge-emerald-outline">
+                                    <span>Open v2 Preview</span>
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <line x1="7" y1="17" x2="17" y2="7" />
+                                        <polyline points="7 7 17 7 17 17" />
+                                    </svg>
+                                </a>
+                            </div>
                         </article>
 
                         <article class="project-card project-card-static project-card-ai">
@@ -1200,7 +1214,7 @@
     </div>
 
     <!-- ========================================
-         IN-WINDOW TRAY 4: PORTFOLIO SYSTEM
+         IN-WINDOW TRAY 4: FLAGSHIP PORTFOLIO V2 (ONGOING BUILD)
          ======================================== -->
     <div class="tray-overlay" id="tray-system" aria-hidden="true" inert style="display: none;">
         <div class="tray-scrim" data-close-tray></div>
@@ -1208,12 +1222,20 @@
             tabindex="-1">
             <div class="tray-header">
                 <div class="tray-brand">
-                    <span class="tray-badge" id="tray-system-title">SYSTEM CORE</span>
-                    <span class="tray-subtitle">Runtime Telemetry &amp; Performance Architecture</span>
+                    <span class="tray-badge" id="tray-system-title">FLAGSHIP V2 · ONGOING</span>
+                    <span class="tray-subtitle">Next-Gen Editorial Portfolio Architecture (Same-Repo Build)</span>
                 </div>
                 <div class="tray-controls">
+                    <a href="v2/index.html" class="tray-ext-btn tray-ext-emerald">
+                        <span>Open v2 Preview</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="7" y1="17" x2="17" y2="7" />
+                            <polyline points="7 7 17 7 17 17" />
+                        </svg>
+                    </a>
                     <button type="button" class="tray-close-btn" data-close-tray
-                        aria-label="Close Portfolio System dialog">
+                        aria-label="Close Flagship Portfolio v2 dialog">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <line x1="18" y1="6" x2="6" y2="18" />
@@ -1227,11 +1249,11 @@
                 <div class="inspector-grid">
                     <div class="inspector-card">
                         <div class="inspector-header">
-                            <span class="inspector-title">Compositor Frame Target</span>
-                            <span class="inspector-val">60–120 FPS</span>
+                            <span class="inspector-title">Signature Intro &amp; Scroll</span>
+                            <span class="inspector-val">Lenis + GSAP</span>
                         </div>
-                        <p class="inspector-desc">Zero background RAF thrash, hardware-accelerated transforms, and pure
-                            GPU composite layers.</p>
+                        <p class="inspector-desc">Custom VK loading curtain, inertial smooth scroll, staggered section
+                            entrances, VK wireframe canvas, and stardust cursor trail.</p>
                     </div>
 
                     <div class="inspector-card">
@@ -1239,26 +1261,26 @@
                             <span class="inspector-title">Active Viewport</span>
                             <span class="inspector-val" id="telemetry-viewport">-- px</span>
                         </div>
-                        <p class="inspector-desc">Adaptive responsive layout across desktop dock navigation and mobile
-                            Dynamic Island.</p>
+                        <p class="inspector-desc">Zero-overflow Noir &amp; Warm Ivory theme system verified across
+                            desktop 1200p and mobile touch breakpoints.</p>
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-header">
-                            <span class="inspector-title">Navigation Architecture</span>
-                            <span class="inspector-val" id="telemetry-nav-mode">Dock + Island</span>
+                            <span class="inspector-title">3D Carousel &amp; Dual Orbits</span>
+                            <span class="inspector-val">14 Devicons</span>
                         </div>
-                        <p class="inspector-desc">Interactive desktop scroll rail paired with a thumb-friendly mobile
-                            capsule switcher.</p>
+                        <p class="inspector-desc">Interactive 3D curved tech stack paired with circular orbiting stages
+                            for Portfolios (Education) and 30+ Certificates.</p>
                     </div>
 
                     <div class="inspector-card">
                         <div class="inspector-header">
-                            <span class="inspector-title">Keyboard &amp; Focus Safety</span>
+                            <span class="inspector-title">Interactive Sub-Inspectors</span>
                             <span class="inspector-val">WCAG AA</span>
                         </div>
-                        <p class="inspector-desc">Press <kbd class="kbd-chip">Esc</kbd> anytime to dismiss trays,
-                            lightbox, or mobile nav and restore focus.</p>
+                        <p class="inspector-desc">Includes Used-Car ML Estimator, Jarvis Spotlight/Dynamic Island
+                            simulator, VASHAYA Lightbox, and <kbd class="kbd-chip">Esc</kbd> focus safety.</p>
                     </div>
                 </div>
             </div>

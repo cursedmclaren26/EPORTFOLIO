@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <title>Vansh Khanna — B.Tech CSE &amp; Systems Portfolio (v2)</title>
+    <meta name="description"
+        content="Portfolio v2 of Vansh Khanna — B.Tech CSE at Manav Rachna University, Faridabad (2025–2029). End-to-end ML pipelines, local Windows AI assistant (jarvis-app / jarvis-core), embedded RFID systems, and VASHAYA visual studies." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230d0d0f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23d4bc9f'%3Evk.%3C/text%3E%3C/svg%3E" />
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('vk-v2-theme');
+                var theme = saved === 'light' ? 'light' : 'noir';
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+                var meta = document.querySelector('meta[name="theme-color"]');
+                if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f3ef' : '#0d0d0f');
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="is-loading">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- ========================================
+         SIGNATURE VK LOADING SCREEN (MATCHED TO V2 EDITORIAL THEME)
+         ======================================== -->
+    <div class="vk-intro" id="vk-intro" aria-hidden="true">
+        <div class="vk-intro-grid" aria-hidden="true"></div>
+        <div class="vk-intro-center">
+            <div class="vk-intro-emblem">
+                <div class="vk-intro-ring"></div>
+                <span class="vk-intro-mono serif">vk<span>.</span></span>
+            </div>
+
+            <div class="vk-intro-title">
+                <span class="vk-in-line"><span>Vansh</span></span>
+                <span class="vk-in-line italic"><span>Khanna</span></span>
+            </div>
+
+            <div class="vk-intro-roles mono">
+                <span>B.Tech CSE</span>
+                <i aria-hidden="true">·</i>
+                <span>Systems</span>
+                <i aria-hidden="true">·</i>
+                <span>VASHAYA</span>
+            </div>
+
+            <div class="vk-intro-loader">
+                <div class="vk-intro-meta mono">
+                    <span id="vk-intro-status">INITIALIZING VK.OS</span>
+                    <span id="vk-intro-pct">00%</span>
+                </div>
+                <div class="vk-intro-bar-track">
+                    <div class="vk-intro-bar-fill" id="vk-intro-bar"></div>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="vk-intro-skip mono" id="vk-intro-skip">Click or press any key to skip</button>
+    </div>
+
+    <!-- Ambient background layers: soft aura, VK + silk-ribbon/starfield canvas, subtle grain -->
+    <div class="aurora" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+    </div>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Custom cursor dot + stardust mouse trail (desktop fine-pointer only) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <canvas id="trail" aria-hidden="true"></canvas>
+
+    <!-- Scroll progress bar -->
+    <div class="scroll-progress" aria-hidden="true">
+        <span id="scroll-progress-bar"></span>
+    </div>
+
+    <!-- ========================================
+         FLOATING PILL NAVIGATION
+         ======================================== -->
+    <header class="site-header">
+        <nav class="pill-nav" aria-label="Primary navigation">
+            <a href="#home" class="nav-brand">
+                <span class="brand-word">vk<span>.</span></span>
+                <span class="sr-only">Vansh Khanna — Home</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#toolkit">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#moments">Highlights</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="../Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer" class="nav-cv-pill">
+                    <span>CV</span>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
+
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode"
+                    aria-pressed="false">
+                    <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path
+                            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+                        </path>
+                    </svg>
+                    <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="nav-burger" id="nav-burger" aria-label="Open navigation menu"
+                    aria-expanded="false" aria-controls="mobile-drawer">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MOBILE FULLSCREEN DRAWER -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
+        <div class="drawer-inner">
+            <div class="drawer-top">
+                <span class="mono drawer-kicker">V2 BUILD · ONGOING FLAGSHIP</span>
+                <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <ol class="drawer-links">
+                <li><a href="#about"><span class="mono" aria-hidden="true">01</span><span>About</span></a></li>
+                <li><a href="#experience"><span class="mono" aria-hidden="true">02</span><span>Experience</span></a></li>
+                <li><a href="#toolkit"><span class="mono" aria-hidden="true">03</span><span>Skills</span></a></li>
+                <li><a href="#projects"><span class="mono" aria-hidden="true">04</span><span>Projects</span></a></li>
+                <li><a href="#education"><span class="mono" aria-hidden="true">05</span><span>Education</span></a></li>
+                <li><a href="#certificates"><span class="mono" aria-hidden="true">06</span><span>Certificates</span></a></li>
+                <li><a href="#moments"><span class="mono" aria-hidden="true">07</span><span>Highlights</span></a></li>
+                <li><a href="#contact"><span class="mono" aria-hidden="true">08</span><span>Contact</span></a></li>
+            </ol>
+
+            <div class="drawer-actions">
+                <button type="button" class="drawer-theme-row" id="mobile-theme-toggle" aria-pressed="false">
+                    <span class="drawer-theme-label">Warm Ivory Mode</span>
+                    <span class="theme-switch-pill" aria-hidden="true"><i></i></span>
+                </button>
+
+                <div class="drawer-meta-links">
+                    <a href="../Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer" class="mono">CV (PDF) ↗</a>
+                    <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                        class="mono">GitHub ↗</a>
+                    <a href="../index.html" class="mono">v1 Archive ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
+        <!-- ========================================
+             HERO
+             ======================================== -->
+        <section class="hero" id="home" aria-labelledby="hero-heading">
+            <div class="hero-inner">
+                <div class="hero-copy-col">
+                    <p class="eyebrow mono hero-stagger">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>OPEN TO INTERNSHIPS &amp; ROLES · 2026</span>
+                    </p>
+
+                    <h1 class="hero-name hero-stagger" id="hero-heading">
+                        <span class="name-line">Vansh</span>
+                        <span class="name-line italic">Khanna</span>
+                    </h1>
+
+                    <p class="hero-role hero-stagger">
+                        B.Tech Computer Science &amp; Engineering · Manav Rachna University, Faridabad
+                    </p>
+
+                    <ul class="hero-chips hero-stagger" aria-label="Core focus areas">
+                        <li class="chip mono"><i aria-hidden="true"></i>ML Pipelines</li>
+                        <li class="chip mono"><i aria-hidden="true"></i>Tauri 2 + Jarvis AI</li>
+                        <li class="chip mono"><i aria-hidden="true"></i>VASHAYA Visuals</li>
+                    </ul>
+
+                    <p class="hero-summary hero-stagger">
+                        I build grounded machine learning pipelines, local-first desktop AI systems, embedded RFID
+                        hardware, and visual interfaces built for measurable reliability.
+                    </p>
+
+                    <div class="hero-cta hero-stagger">
+                        <a href="#projects" class="btn btn-primary magnetic">
+                            <span>See my work</span>
+                        </a>
+                        <a href="#contact" class="btn btn-ghost magnetic">
+                            <span>Get in touch</span>
+                        </a>
+                        <button type="button" class="btn btn-text mono" data-open-modal="modal-dossier">
+                            <span>View dossier →</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-visual-col">
+                    <div class="portrait-stage" id="hero-visual">
+                        <svg class="hero-orbits" viewBox="0 0 500 500" aria-hidden="true">
+                            <ellipse cx="250" cy="250" rx="224" ry="224" stroke-dasharray="3 6"></ellipse>
+                            <ellipse cx="250" cy="250" rx="188" ry="188"></ellipse>
+                            <circle class="orbit-node" cx="438" cy="250" r="4"></circle>
+                        </svg>
+
+                        <button type="button" class="arch-card" data-open-modal="modal-dossier"
+                            aria-label="Vansh Khanna — Open interactive builder dossier">
+                            <span class="arch-grid" aria-hidden="true"></span>
+                            <span class="arch-glow" aria-hidden="true"></span>
+                            <img src="../avatar.jpg" alt="Portrait of Vansh Khanna" width="361" height="343"
+                                class="arch-portrait" fetchpriority="high" decoding="async" />
+                        </button>
+
+                        <div class="floating-badge badge-top mono" aria-hidden="true">
+                            <i></i>MEDIA COORDINATOR · MRU
+                        </div>
+                        <div class="floating-badge badge-mid mono" aria-hidden="true">
+                            <i></i>TAURI 2 · JARVIS AI
+                        </div>
+                        <div class="floating-badge badge-bottom mono" aria-hidden="true">
+                            <i></i>LIVE ML · RENDER
+                        </div>
+
+                        <span class="tap-hint mono" aria-hidden="true">
+                            <b></b>VIEW PROFILE
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll down to About">
+                <span></span>
+            </a>
+        </section>
+
+        <!-- ========================================
+             EDITORIAL MARQUEE STRIP
+             ======================================== -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Machine Learning</span><i>✦</i>
+                <span class="serif">Local AI Systems</span><i>✦</i>
+                <span>Tauri 2 &amp; Rust</span><i>✦</i>
+                <span class="serif">VASHAYA Photography</span><i>✦</i>
+                <span>Embedded RFID</span><i>✦</i>
+                <span class="serif">Python &amp; Java SOLID</span><i>✦</i>
+                <span>Machine Learning</span><i>✦</i>
+                <span class="serif">Local AI Systems</span><i>✦</i>
+                <span>Tauri 2 &amp; Rust</span><i>✦</i>
+                <span class="serif">VASHAYA Photography</span><i>✦</i>
+                <span>Embedded RFID</span><i>✦</i>
+                <span class="serif">Python &amp; Java SOLID</span><i>✦</i>
+            </div>
+        </div>
+
+        <!-- ========================================
+             01 — ABOUT ME (HOLISTIC PROFILE)
+             ======================================== -->
+        <section class="section" id="about" aria-labelledby="about-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">01 — About Me</p>
+                <h2 class="section-title" id="about-heading">
+                    A curious builder crafting <em>thoughtful</em> systems.
+                </h2>
+            </div>
+
+            <div class="about-grid">
+                <article class="glass about-copy reveal-item">
+                    <p class="about-lead">
+                        I treat software engineering like precision industrial design — every system should feel
+                        tactile, verifiable, and stripped of unnecessary friction.
+                    </p>
+                    <p>
+                        I'm <strong>Vansh Khanna</strong>, a B.Tech <strong>Computer Science &amp; Engineering</strong>
+                        undergraduate at <strong>Manav Rachna University, Faridabad</strong>. Across machine learning
+                        pipelines, offline-first Windows desktop AI tools, embedded RFID hardware, and visual studies
+                        under <strong>VASHAYA</strong>, I enjoy taking ideas from whiteboard sketch to deployed build.
+                    </p>
+                    <p>
+                        Alongside engineering, I lead visual media coverage as <strong>Media Coordinator</strong> at the
+                        Dr. O.P. Bhalla Foundation and carry stage operations discipline from serving as
+                        <strong>Secretary, Techno Club &amp; Student Council</strong>.
+                    </p>
+                    <div class="lang-row">
+                        <span class="mono lang-label">Languages</span>
+                        <div class="pill-list">
+                            <span class="pill-tag">English</span>
+                            <span class="pill-tag">Hindi</span>
+                            <span class="pill-tag">Basic French</span>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="stats-grid">
+                    <div class="glass stat-card reveal-item">
+                        <b>06+</b>
+                        <span class="mono">Systems &amp; Interactive Builds</span>
+                    </div>
+                    <div class="glass stat-card reveal-item">
+                        <b>02</b>
+                        <span class="mono">Flagship ML &amp; Desktop AI Apps</span>
+                    </div>
+                    <div class="glass stat-card reveal-item">
+                        <b>30+</b>
+                        <span class="mono">Verified Certificates Archive</span>
+                    </div>
+                    <div class="glass stat-card reveal-item">
+                        <b>2029</b>
+                        <span class="mono">B.Tech CSE · MRU Cohort</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             02 — EXPERIENCE & ACHIEVEMENTS (MEDIA COORDINATOR & SECRETARY ONLY)
+             ======================================== -->
+        <section class="section" id="experience" aria-labelledby="experience-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">02 — Experience &amp; Achievements</p>
+                <h2 class="section-title" id="experience-heading">
+                    Leadership &amp; <em>operations</em>.
+                </h2>
+            </div>
+
+            <div class="timeline">
+                <div class="tl-line" aria-hidden="true"><span></span></div>
+
+                <article class="timeline-item">
+                    <span class="tl-dot" aria-hidden="true"></span>
+                    <div class="glass tl-card reveal-item">
+                        <span class="tl-num" aria-hidden="true">i.</span>
+                        <span class="tl-tag mono">LEADERSHIP · MANAV RACHNA UNIVERSITY</span>
+                        <h3>Media Coordinator — Dr. O.P. Bhalla Foundation</h3>
+                        <p>
+                            Directing photographic documentation, visual storytelling, and digital media coverage for
+                            foundation initiatives, community programs, and flagship campus events at MRU.
+                        </p>
+                        <button type="button" class="link-btn mono" data-open-event="foundation">
+                            View event photos →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <span class="tl-dot" aria-hidden="true"></span>
+                    <div class="glass tl-card reveal-item">
+                        <span class="tl-num" aria-hidden="true">ii.</span>
+                        <span class="tl-tag mono">LEADERSHIP · STUDENT COUNCIL &amp; TECHNO CLUB</span>
+                        <h3>Secretary, Techno Club &amp; Member, Student Council</h3>
+                        <p>
+                            Managed end-to-end stage operations, multi-event technical scheduling, run-of-show
+                            execution, and presenter coordination across school-wide technology and cultural events.
+                        </p>
+                        <button type="button" class="link-btn mono" data-open-event="techno">
+                            View event photos →
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================
+             03 — SKILLS & TECHNOLOGIES (DEVICON FULL-COLOR LOGOS + DUAL SKILL MARQUEE)
+             ======================================== -->
+        <section class="section toolkit-section" id="toolkit" aria-labelledby="toolkit-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">03 — Skills &amp; Technologies</p>
+                <h2 class="section-title" id="toolkit-heading">
+                    Technical <em>expertise</em>.
+                </h2>
+            </div>
+
+            <div class="cyl-stage reveal-item" id="cylStage">
+                <div class="cyl-name" id="cylName" aria-hidden="true"></div>
+                <div class="cyl-floor" aria-hidden="true"></div>
+                <div class="cyl" id="cyl"></div>
+            </div>
+            <p class="cyl-hint mono">DRAG TO SPIN · CLICK CARD TO CENTER · HOVER TO SLOW</p>
+
+            <div class="skill-rows reveal-item" id="skillRows" aria-label="Core engineering competencies"></div>
+        </section>
+
+        <!-- ========================================
+             04 — FEATURED PROJECTS
+             ======================================== -->
+        <section class="section" id="projects" aria-labelledby="projects-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">04 — Projects</p>
+                <h2 class="section-title" id="projects-heading">
+                    Featured <em>projects</em>.
+                </h2>
+            </div>
+
+            <div class="flagship-grid">
+                <article class="glass project-feature tilt reveal-item">
+                    <div class="feature-visual visual-ml" aria-hidden="true">
+                        <div class="fv-top mono">
+                            <span>RENDER CLOUD · LIVE</span>
+                            <span>COLAB → FLASK</span>
+                        </div>
+                        <div class="fv-metrics">
+                            <div class="fv-big">91.14% <span>Test R² · Tuned SVR</span></div>
+                            <div class="fv-bar-row">
+                                <span>84.45% 5-Fold CV</span>
+                                <span>12 → 9 Features</span>
+                                <span>55/55 PyTest</span>
+                            </div>
+                        </div>
+                        <div class="fv-wave">
+                            <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="feat-badge mono">Flagship 01 · Live Product + 6 Artifacts</span>
+                        <h3>Car Price Prediction ML Web App</h3>
+                        <p class="proj-sub">End-to-end used-car valuation pipeline</p>
+                        <p>
+                            Trained in Google Colab with correlation-matrix feature reduction (12 → 9) and 5-fold
+                            hyperparameter tuning, deployed live on Render with accompanying academic poster, technical
+                            report, presentation deck, workbook, and notebook.
+                        </p>
+                        <div class="tags">
+                            <span class="mono">Python</span>
+                            <span class="mono">Scikit-Learn SVR</span>
+                            <span class="mono">Flask</span>
+                            <span class="mono">PyTest</span>
+                            <span class="mono">Render</span>
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-car">
+                                <span>Simulator &amp; Artifacts</span>
+                            </button>
+                            <a href="https://car-price-predictor-3lyf.onrender.com" target="_blank"
+                                rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                                <span>Live Site ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="glass project-feature tilt reveal-item">
+                    <div class="feature-visual visual-jarvis" aria-hidden="true">
+                        <div class="fv-top mono">
+                            <span>TAURI 2 · RUST + PYTHON</span>
+                            <span>ALT + SPACE</span>
+                        </div>
+                        <div class="jarvis-mock">
+                            <div class="jarvis-island-pill">
+                                <span class="j-pulse"></span>
+                                <span class="mono">JARVIS-CORE · LOCAL DAEMON</span>
+                            </div>
+                            <div class="jarvis-spotlight-bar">
+                                <span class="mono j-prompt">&gt; index obsidian vault &amp; pause media</span>
+                                <span class="mono j-route">LOCAL ML ROUTE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-body">
+                        <span class="feat-badge mono">Flagship 02 · Desktop AI System</span>
+                        <h3>Local Windows Personal AI Assistant</h3>
+                        <p class="proj-sub">jarvis-app &amp; jarvis-core — Spotlight &amp; Dynamic Island</p>
+                        <p>
+                            Frameless Tauri 2 (Rust) spotlight &amp; Dynamic Island desktop UI (<code>Alt+Space</code>),
+                            backed by a local Python HTTP daemon, Gemini LLM reasoning, local ML intent classification,
+                            Obsidian/SQLite knowledge vault indexing, and Windows/media automation.
+                        </p>
+                        <div class="tags">
+                            <span class="mono">Tauri 2 (Rust)</span>
+                            <span class="mono">Python Daemon</span>
+                            <span class="mono">Gemini LLM</span>
+                            <span class="mono">Local ML Intent</span>
+                            <span class="mono">SQLite + Obsidian</span>
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-jarvis">
+                                <span>Inspect Spotlight UI</span>
+                            </button>
+                            <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-ghost btn-sm">
+                                <span>GitHub ↗</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="secondary-projects-grid">
+                <article class="glass project-card tilt reveal-item">
+                    <div class="card-kicker-row">
+                        <span class="mono">Ongoing · Visual OS</span>
+                        <span class="card-num serif" aria-hidden="true">iii.</span>
+                    </div>
+                    <h3>VASHAYA Visual Space</h3>
+                    <p class="proj-sub">Curated fine-art photography archive</p>
+                    <p>
+                        Responsive photography archive hosted on Cloudinary with category filtering across Nature,
+                        Nocturnes, Landscapes, and Eclectic studies plus keyboard lightbox.
+                    </p>
+                    <div class="tags">
+                        <span class="mono">Cloudinary CDN</span>
+                        <span class="mono">Lightbox</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <button type="button" class="link-btn mono" data-open-modal="modal-vashaya">
+                            Open Gallery →
+                        </button>
+                        <a href="../index2.html" target="_blank" rel="noopener noreferrer"
+                            class="link-btn mono">Full Site ↗</a>
+                    </div>
+                </article>
+
+                <article class="glass project-card tilt reveal-item">
+                    <div class="card-kicker-row">
+                        <span class="mono">Hardware · Embedded</span>
+                        <span class="card-num serif" aria-hidden="true">iv.</span>
+                    </div>
+                    <h3>RFID Door Lock &amp; Attendance</h3>
+                    <p class="proj-sub">Embedded hardware access control</p>
+                    <p>
+                        Hardware access-control module pairing RFID badge authentication with automated real-time
+                        attendance logging and verification.
+                    </p>
+                    <div class="tags">
+                        <span class="mono">RFID Module</span>
+                        <span class="mono">Access Control</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <button type="button" class="link-btn mono" data-open-event="rfid">
+                            Project Placeholders →
+                        </button>
+                    </div>
+                </article>
+
+                <article class="glass project-card tilt reveal-item">
+                    <div class="card-kicker-row">
+                        <span class="mono">Prototype · Sound UI</span>
+                        <span class="card-num serif" aria-hidden="true">v.</span>
+                    </div>
+                    <h3>Music OS &amp; v1 Archive</h3>
+                    <p class="proj-sub">Flow-state sound deck &amp; v1 site</p>
+                    <p>
+                        Interactive sound deck UI prototype paired with the WCAG AA v1 E-Portfolio build archived in
+                        this repository.
+                    </p>
+                    <div class="tags">
+                        <span class="mono">Music OS</span>
+                        <span class="mono">WCAG AA</span>
+                    </div>
+                    <div class="project-card-foot">
+                        <a href="../index1.html" target="_blank" rel="noopener noreferrer"
+                            class="link-btn mono">Music OS ↗</a>
+                        <a href="../index.html" class="link-btn mono">v1 Archive →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================
+             05 — EDUCATION: HALF SCHOOLING + HALF CIRCULAR PORTFOLIOS ORBIT
+             ======================================== -->
+        <section class="section" id="education" aria-labelledby="education-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">05 — Education &amp; Portfolios</p>
+                <h2 class="section-title" id="education-heading">
+                    Academic roots &amp; <em>ecosystems</em>.
+                </h2>
+            </div>
+
+            <div class="edu-split-grid">
+                <div class="edu-left-col">
+                    <div class="edu-stack">
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">2025 – 2029</span>
+                                <span class="mono edu-tag">UNIVERSITY</span>
+                            </div>
+                            <h3>Manav Rachna University, Faridabad</h3>
+                            <p class="edu-degree">B.Tech in Computer Science &amp; Engineering</p>
+                            <div class="coursework-pills">
+                                <span class="mono">Discrete Math</span>
+                                <span class="mono">Artificial Intelligence</span>
+                                <span class="mono">DBMS</span>
+                                <span class="mono">Machine Learning</span>
+                                <span class="mono">Intro to Research</span>
+                            </div>
+                        </article>
+
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">2023 – 2025</span>
+                                <span class="mono edu-tag">HIGHER SECONDARY</span>
+                            </div>
+                            <h3>J.N. International School</h3>
+                            <p class="edu-degree">Senior Secondary Schooling</p>
+                        </article>
+
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">2011 – 2023</span>
+                                <span class="mono edu-tag">FOUNDATION</span>
+                            </div>
+                            <h3>Modern Delhi International School</h3>
+                            <p class="edu-degree">Primary to Secondary Education</p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="edu-right-col reveal-item">
+                    <div class="circular-orbit-stage" id="portfolio-orbit-stage" data-orbit-stage
+                        aria-label="Interactive circular showcase of all portfolios">
+                        <div class="ev-path" aria-hidden="true"></div>
+                        <div class="ev-path p2" aria-hidden="true"></div>
+
+                        <a href="#projects" class="orbit-center-hub">
+                            <span class="mono">06 PORTFOLIOS</span>
+                            <strong>Vansh’s<br />Ecosystem</strong>
+                            <span class="mono enter">ALL BUILDS →</span>
+                        </a>
+
+                        <a href="../index.html" class="orbit-node-card">
+                            <span class="mono on-tag">V1</span>
+                            <strong>Portfolio v1</strong>
+                            <span class="mono on-sub">Live Root ↗</span>
+                        </a>
+
+                        <a href="#home" class="orbit-node-card">
+                            <span class="mono on-tag">V2</span>
+                            <strong>Portfolio v2</strong>
+                            <span class="mono on-sub">Ongoing Build</span>
+                        </a>
+
+                        <button type="button" class="orbit-node-card has-thumb" data-open-modal="modal-vashaya">
+                            <img src="https://res.cloudinary.com/kymqk229/image/upload/f_auto,q_auto,w_280,c_scale/v1794469979/vashaya_portfolio/6.jpg"
+                                alt="VASHAYA Photography Preview" width="280" height="210" loading="lazy" />
+                            <span class="on-overlay">
+                                <span class="mono on-tag">VISUAL OS</span>
+                                <strong>VASHAYA</strong>
+                            </span>
+                        </button>
+
+                        <a href="../index1.html" target="_blank" rel="noopener noreferrer" class="orbit-node-card">
+                            <span class="mono on-tag">AUDIO</span>
+                            <strong>Music OS</strong>
+                            <span class="mono on-sub">Sound Deck ↗</span>
+                        </a>
+
+                        <button type="button" class="orbit-node-card" data-open-modal="modal-car">
+                            <span class="mono on-tag">ML + 6 DOCS</span>
+                            <strong>Car Predictor</strong>
+                            <span class="mono on-sub">Live Render</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card" data-open-modal="modal-jarvis">
+                            <span class="mono on-tag">TAURI 2</span>
+                            <strong>Jarvis AI</strong>
+                            <span class="mono on-sub">Alt+Space UI</span>
+                        </button>
+                    </div>
+                    <p class="orbit-caption mono">HOVER TO PAUSE · CLICK ANY PORTFOLIO</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             06 — CERTIFICATES & HONORS: DEDICATED NEXT PAGE WITH CIRCULAR ORBIT
+             ======================================== -->
+        <section class="section" id="certificates" aria-labelledby="certificates-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">06 — Certificates &amp; Honors</p>
+                <h2 class="section-title" id="certificates-heading">
+                    Verified credentials &amp; <em>honors</em>.
+                </h2>
+            </div>
+
+            <div class="edu-split-grid certs-split-grid">
+                <!-- LEFT HALF: CREDENTIAL BREAKDOWN + LIVE ARCHIVE ACTIONS -->
+                <div class="edu-left-col">
+                    <div class="edu-stack">
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">LINKEDIN LEARNING</span>
+                                <span class="mono edu-tag">ML &amp; JAVA</span>
+                            </div>
+                            <h3>Applied ML &amp; Java SOLID Architecture</h3>
+                            <p class="edu-degree">
+                                Applied Machine Learning (Feature Engineering &amp; Value Estimation), AI Foundations:
+                                ML, Complete Guide to Java Design Patterns, Java OOP, Exception Handling, Threads &amp;
+                                SOLID Programming Principles.
+                            </p>
+                        </article>
+
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">INFOSYS SPRINGBOARD</span>
+                                <span class="mono edu-tag">DSA</span>
+                            </div>
+                            <h3>Data Structures using Python</h3>
+                            <p class="edu-degree">
+                                Parts 1 &amp; 2 covering algorithmic analysis, core data structures, and problem
+                                solving in Python.
+                            </p>
+                        </article>
+
+                        <article class="glass edu-card reveal-item">
+                            <div class="edu-card-top">
+                                <span class="mono edu-year">COMPETITIONS &amp; HONORS</span>
+                                <span class="mono edu-tag">NATIONAL</span>
+                            </div>
+                            <h3>Unstop Finals, U.S. Embassy &amp; INNOSKILL</h3>
+                            <p class="edu-degree">
+                                IIM Kashipur Equity Research, IIM Indore E-Impetus, St. Stephen's Venture Circuit,
+                                Mahindra Rise Quiz, U.S. Embassy / MRU Award &amp; MRU INNOSKILL Appreciation (2026).
+                            </p>
+                        </article>
+                    </div>
+
+                    <div class="edu-certs-actions reveal-item">
+                        <button type="button" class="btn btn-primary btn-sm" data-open-modal="modal-certs">
+                            <span>Preview Live Drive Archive</span>
+                        </button>
+                        <a href="https://drive.google.com/drive/folders/1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                            <span>Open Drive Folder ↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT HALF: BIG CIRCULAR CERTIFICATES SHOWCASE -->
+                <div class="edu-right-col reveal-item">
+                    <div class="circular-orbit-stage certs-orbit-stage" id="certs-orbit-stage" data-orbit-stage
+                        aria-label="Interactive circular showcase of verified certificates">
+                        <div class="ev-path" aria-hidden="true"></div>
+                        <div class="ev-path p2" aria-hidden="true"></div>
+
+                        <button type="button" class="orbit-center-hub" data-open-modal="modal-certs">
+                            <span class="mono">AUTO-SYNCED DRIVE</span>
+                            <strong>30+ Verified<br />Certificates</strong>
+                            <span class="mono enter">OPEN ARCHIVE →</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="ml">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">LINKEDIN</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">Applied ML</span>
+                            <span class="mono cd-sub">Feature Engg</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="java">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">LINKEDIN</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">Java SOLID</span>
+                            <span class="mono cd-sub">Principles</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="java">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">INFOSYS</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">Python DSA</span>
+                            <span class="mono cd-sub">Parts 1 &amp; 2</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="ml">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">LINKEDIN</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">AI Foundations</span>
+                            <span class="mono cd-sub">Machine Learning</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="honors">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">MRU · 2026</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">INNOSKILL</span>
+                            <span class="mono cd-sub">Appreciation</span>
+                        </button>
+
+                        <button type="button" class="orbit-node-card cert-diploma-node" data-open-modal="modal-certs" data-cert-cat="honors">
+                            <span class="cd-frame" aria-hidden="true">
+                                <span class="mono cd-issuer">NATIONAL</span>
+                                <span class="cd-seal" aria-hidden="true">✦</span>
+                            </span>
+                            <span class="cd-title">Mahindra Rise</span>
+                            <span class="mono cd-sub">&amp; IIM Finals</span>
+                        </button>
+                    </div>
+                    <p class="orbit-caption mono">HOVER TO PAUSE · CLICK ANY CERTIFICATE OR CENTER ARCHIVE</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             07 — HIGHLIGHTS & MOMENTS
+             ======================================== -->
+        <section class="section" id="moments" aria-labelledby="moments-heading">
+            <div class="section-head reveal-head">
+                <p class="kicker mono">07 — Highlights</p>
+                <h2 class="section-title" id="moments-heading">
+                    Events &amp; <em>highlights</em>.
+                </h2>
+            </div>
+
+            <div class="events" id="events"></div>
+        </section>
+
+        <!-- ========================================
+             08 — CONTACT & FOOTER
+             ======================================== -->
+        <section class="section contact" id="contact" aria-labelledby="contact-heading">
+            <div class="glass contact-card reveal-item">
+                <p class="kicker mono">08 — Get in Touch</p>
+                <h2 class="contact-title" id="contact-heading">
+                    Let's build something <em>meaningful</em> together.
+                </h2>
+                <p class="contact-sub">
+                    Open to internships, applied ML &amp; desktop AI collaborations, and engineering conversations.
+                </p>
+
+                <div class="contact-primary-links">
+                    <a href="mailto:khanna.vansh.xo@gmail.com" class="btn btn-primary magnetic">
+                        <span>Email me</span>
+                    </a>
+                    <button type="button" class="btn btn-ghost magnetic" data-copy="khanna.vansh.xo@gmail.com">
+                        <span>Copy Email</span>
+                    </button>
+                    <button type="button" class="btn btn-ghost magnetic" data-copy="+918826326333">
+                        <span>+91 8826326333</span>
+                    </button>
+                </div>
+
+                <div class="contact-social-row">
+                    <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                        class="link-btn mono">GitHub (@cursedmclaren26) ↗</a>
+                    <a href="https://www.linkedin.com/in/vansh-khanna07" target="_blank" rel="noopener noreferrer"
+                        class="link-btn mono">LinkedIn (/in/vansh-khanna07) ↗</a>
+                    <a href="https://www.instagram.com/vansh.khanna._?jplx=MXZ6aTg4M3MwaG83cQ%3D%3D&utm_source=qr"
+                        target="_blank" rel="noopener noreferrer" class="link-btn mono">Instagram ↗</a>
+                    <a href="../Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer"
+                        class="link-btn mono">Download CV (PDF) ↗</a>
+                </div>
+            </div>
+
+            <footer class="site-footer mono">
+                <span>© <span id="footer-year">2026</span> VANSH KHANNA</span>
+                <div class="footer-right">
+                    <a href="../index.html">V1 PORTFOLIO</a>
+                    <span aria-hidden="true">·</span>
+                    <span>DESIGNED &amp; BUILT WITH CARE</span>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- ========================================
+         MODAL 1: BUILDER DOSSIER (DARK ID CARD)
+         ======================================== -->
+    <div class="modal-overlay" id="modal-dossier" role="dialog" aria-modal="true" aria-labelledby="dossier-title"
+        aria-hidden="true" inert>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-panel dossier-panel" tabindex="-1">
+            <span class="pcard-border" aria-hidden="true"></span>
+            <div class="dossier-media">
+                <span class="mono dossier-id">ID · MRU-CSE-2029</span>
+                <img src="../avatar.jpg" alt="Vansh Khanna" width="361" height="343" />
+                <span class="dossier-sig serif">Vansh Khanna</span>
+            </div>
+            <div class="dossier-body">
+                <div class="modal-top">
+                    <span class="mono">BUILDER DOSSIER</span>
+                    <button type="button" class="modal-close" data-close-modal aria-label="Close builder dossier">
+                        ×
+                    </button>
+                </div>
+                <h3 id="dossier-title">Vansh <em>Khanna</em></h3>
+                <p class="dossier-role">B.Tech CSE · Manav Rachna University, Faridabad</p>
+                <p class="dossier-bio">
+                    Building supervised ML pipelines, offline-capable desktop AI workflows (Tauri 2 + Python), embedded
+                    RFID hardware, and visual narratives under VASHAYA.
+                </p>
+
+                <dl class="dossier-facts">
+                    <div>
+                        <dt class="mono">University</dt>
+                        <dd>Manav Rachna University (2025–2029)</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Flagships</dt>
+                        <dd>Car Price ML App · Jarvis Desktop AI</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Leadership</dt>
+                        <dd>Media Coordinator · Secretary, Techno Club</dd>
+                    </div>
+                    <div>
+                        <dt class="mono">Location</dt>
+                        <dd>Faridabad / Delhi NCR, India</dd>
+                    </div>
+                </dl>
+
+                <div class="dossier-actions">
+                    <a href="../Vansh_Khanna_CV.pdf" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary btn-sm">Open CV (PDF) ↗</a>
+                    <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-ghost btn-sm">GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 2: CAR PRICE PREDICTOR + 6 ARTIFACTS
+         ======================================== -->
+    <div class="modal-overlay" id="modal-car" role="dialog" aria-modal="true" aria-labelledby="car-modal-title"
+        aria-hidden="true" inert>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-panel modal-wide" tabindex="-1">
+            <div class="modal-header">
+                <div>
+                    <span class="mono modal-kicker">FLAGSHIP 01 · TUNED SVR (RBF) · 55/55 PYTEST</span>
+                    <h3 id="car-modal-title">Used-Car Price Valuation System</h3>
+                </div>
+                <div class="modal-header-actions">
+                    <a href="https://car-price-predictor-3lyf.onrender.com" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-primary btn-sm">Live Render App ↗</a>
+                    <button type="button" class="modal-close" data-close-modal
+                        aria-label="Close Car Price Predictor modal">×</button>
+                </div>
+            </div>
+
+            <div class="modal-scroll-body">
+                <div class="car-grid">
+                    <div class="car-controls">
+                        <div class="control-group">
+                            <span class="mono control-label">Manufacturer</span>
+                            <div class="chip-selector" id="car-brand-pills">
+                                <button type="button" class="choice-chip active" data-mult="1.3">Toyota</button>
+                                <button type="button" class="choice-chip" data-mult="1.15">Honda</button>
+                                <button type="button" class="choice-chip" data-mult="1.0">Hyundai</button>
+                                <button type="button" class="choice-chip" data-mult="1.9">BMW</button>
+                                <button type="button" class="choice-chip" data-mult="2.1">Mercedes</button>
+                                <button type="button" class="choice-chip" data-mult="2.0">Audi</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <span class="mono control-label">Fuel Type</span>
+                            <div class="chip-selector" id="car-fuel-pills">
+                                <button type="button" class="choice-chip active" data-mult="1.0">Petrol</button>
+                                <button type="button" class="choice-chip" data-mult="1.08">Diesel</button>
+                                <button type="button" class="choice-chip" data-mult="0.88">CNG</button>
+                                <button type="button" class="choice-chip" data-mult="1.25">Electric</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <div class="slider-head">
+                                <label for="slider-year" class="mono control-label">Registration Year</label>
+                                <span class="mono slider-val" id="val-year-display">2021</span>
+                            </div>
+                            <input type="range" min="2010" max="2025" value="2021" id="slider-year"
+                                class="range-input" />
+                        </div>
+
+                        <div class="control-group">
+                            <div class="slider-head">
+                                <label for="slider-km" class="mono control-label">Odometer Reading</label>
+                                <span class="mono slider-val"><span id="val-km-display">42,000</span> km</span>
+                            </div>
+                            <input type="range" min="5000" max="180000" step="1000" value="42000" id="slider-km"
+                                class="range-input" />
+                        </div>
+                    </div>
+
+                    <div class="car-output">
+                        <span class="mono output-badge">CLIENT-SIDE PREVIEW ESTIMATOR</span>
+                        <div class="price-display">
+                            <span class="price-curr">₹</span>
+                            <strong id="car-estimated-price">9.79</strong>
+                            <span class="price-unit">Lakh</span>
+                        </div>
+                        <p class="output-note">
+                            Instant interactive approximation. Open the live Render deployment for full 9-feature
+                            scikit-learn Tuned SVR inference (free-tier cold start ~15–30s).
+                        </p>
+                        <dl class="benchmark-list">
+                            <div>
+                                <dt class="mono">5-Fold CV / Test R²</dt>
+                                <dd>84.45% CV · 91.14% Test</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Test MAE / MAPE</dt>
+                                <dd>₹84,283 · 16.27%</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">GroupKFold / Gap</dt>
+                                <dd>76.27% GKF · 3.13% Gap</dd>
+                            </div>
+                            <div>
+                                <dt class="mono">Feature Reduction</dt>
+                                <dd>12 → 9 (Correlation Matrix)</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="artifacts-section">
+                    <div class="artifacts-head">
+                        <div>
+                            <span class="mono">VERIFIED DELIVERABLES</span>
+                            <h4>Research, Academic Poster &amp; Engineering Artifacts</h4>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1cQvZmDXyOMdVc5RIxdNOQq8PoS2sa5xQ?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="link-btn mono">All Deliverables Folder ↗</a>
+                    </div>
+
+                    <div class="artifacts-grid">
+                        <a href="https://drive.google.com/file/d/1jJsMNxUBCjOWnbHIMUoklg8Ay7azYPqU/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-item">
+                            <strong>A3 Academic Poster (PDF) ↗</strong>
+                            <span class="mono">System Synthesis &amp; Visuals</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1w5_F0rfv5-3q5LwGuIk-G1PZ5HART-ml/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-item">
+                            <strong>Technical Project Report (DOCX) ↗</strong>
+                            <span class="mono">Zero-Leakage Methodology</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1FAA7DVlWZYKhg4W2FTl3mFcXa7K5wMO3/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-item">
+                            <strong>19-Slide Presentation (PPTX) ↗</strong>
+                            <span class="mono">ML Architecture Briefing</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/1ZfeXm7N9gB-wodPmBbR2dxiAUPqhuPpF/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-item">
+                            <strong>GridSearchCV Workbook (XLSX) ↗</strong>
+                            <span class="mono">12 → 9 Feature Correlation</span>
+                        </a>
+                        <a href="https://drive.google.com/file/d/154iwAmu-TPZkRbIDwqZIUo11eqCy6P8S/view?usp=sharing"
+                            target="_blank" rel="noopener noreferrer" class="artifact-item">
+                            <strong>Colab Notebook (.ipynb) ↗</strong>
+                            <span class="mono">Reproducible Training</span>
+                        </a>
+                        <a href="https://github.com/cursedmclaren26" target="_blank" rel="noopener noreferrer"
+                            class="artifact-item">
+                            <strong>GitHub Source &amp; Tests ↗</strong>
+                            <span class="mono">55/55 PyTest Suite</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 3: JARVIS-APP / JARVIS-CORE INSPECTOR
+         ======================================== -->
+    <div class="modal-overlay" id="modal-jarvis" role="dialog" aria-modal="true" aria-labelledby="jarvis-modal-title"
+        aria-hidden="true" inert>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-panel modal-wide" tabindex="-1">
+            <div class="modal-header">
+                <div>
+                    <span class="mono modal-kicker">FLAGSHIP 02 · TAURI 2 (RUST) + PYTHON DAEMON</span>
+                    <h3 id="jarvis-modal-title">Local Windows Personal AI Assistant</h3>
+                </div>
+                <div class="modal-header-actions">
+                    <button type="button" class="modal-close" data-close-modal
+                        aria-label="Close Jarvis AI modal">×</button>
+                </div>
+            </div>
+
+            <div class="modal-scroll-body">
+                <div class="jarvis-sim">
+                    <div class="jarvis-sim-controls">
+                        <span class="mono">INTERACTIVE UI &amp; ROUTING SIMULATOR (ALT+SPACE)</span>
+                        <div class="mode-switch-group" role="group" aria-label="Jarvis surface mode">
+                            <button type="button" class="choice-chip active" data-jarvis-mode="spotlight">Spotlight
+                                Overlay</button>
+                            <button type="button" class="choice-chip" data-jarvis-mode="island">Dynamic Island</button>
+                        </div>
+                    </div>
+
+                    <div class="jarvis-preview-stage" id="jarvis-preview-stage" data-mode="spotlight">
+                        <div class="j-island-bar" aria-hidden="true">
+                            <span class="j-pulse"></span>
+                            <span class="mono" id="j-island-status">JARVIS-CORE READY · DAEMON 127.0.0.1</span>
+                        </div>
+
+                        <div class="j-command-box">
+                            <div class="j-input-row">
+                                <span class="mono j-hotkey">ALT+SPACE</span>
+                                <span id="j-query-text">Find my OS notes in Obsidian &amp; summarize</span>
+                            </div>
+                            <div class="j-response-row" id="j-response-box">
+                                <span class="mono j-route-pill" id="j-route-badge">SQLITE VAULT + GEMINI LLM</span>
+                                <p id="j-route-output">
+                                    Indexed Markdown notes via local SQLite vault index; synthesized key points via
+                                    Gemini reasoning over local context.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="j-sample-queries">
+                            <button type="button" class="choice-chip active"
+                                data-j-query="Find my OS notes in Obsidian &amp; summarize"
+                                data-j-route="SQLITE VAULT + GEMINI LLM"
+                                data-j-out="Indexed Markdown notes via local SQLite vault index; synthesized key points via Gemini reasoning over local context.">
+                                Obsidian Vault Query
+                            </button>
+                            <button type="button" class="choice-chip"
+                                data-j-query="Pause media &amp; switch Windows audio output"
+                                data-j-route="LOCAL ML INTENT · OFFLINE FAST-PATH"
+                                data-j-out="Local ML intent classifier routed media &amp; Windows automation command directly without cloud latency.">
+                                Media &amp; Windows Automation
+                            </button>
+                            <button type="button" class="choice-chip"
+                                data-j-query="Compare SVR vs Random Forest feature weights"
+                                data-j-route="GEMINI LLM REASONING · DAEMON"
+                                data-j-out="Routed analytical query through local Python HTTP daemon to Gemini reasoning.">
+                                Gemini Reasoning
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-pillars">
+                    <div class="cred-box">
+                        <span class="mono">jarvis-app · Tauri 2 (Rust)</span>
+                        <strong>Frameless Desktop Surface</strong>
+                        <p>Global <code>Alt+Space</code> hotkey toggles between a translucent Spotlight command bar and
+                            a compact Dynamic Island status pill.</p>
+                    </div>
+                    <div class="cred-box">
+                        <span class="mono">jarvis-core · Python Daemon</span>
+                        <strong>Hybrid Intent &amp; Gemini LLM</strong>
+                        <p>Local HTTP daemon combines offline local ML intent classification for deterministic tasks with
+                            Gemini LLM reasoning.</p>
+                    </div>
+                    <div class="cred-box">
+                        <span class="mono">Memory &amp; OS Control</span>
+                        <strong>Obsidian / SQLite + Automation</strong>
+                        <p>Indexes local Obsidian Markdown vaults into SQLite alongside Windows automation and media
+                            playback control.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 4: VASHAYA VISUAL GALLERY
+         ======================================== -->
+    <div class="modal-overlay" id="modal-vashaya" role="dialog" aria-modal="true" aria-labelledby="vashaya-modal-title"
+        aria-hidden="true" inert>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-panel modal-wide" tabindex="-1">
+            <div class="modal-header">
+                <div>
+                    <span class="mono modal-kicker">VASHAYA VISUAL OS · CLOUDINARY ARCHIVE</span>
+                    <h3 id="vashaya-modal-title">Curated Photography Studies</h3>
+                </div>
+                <div class="modal-header-actions">
+                    <a href="../index2.html" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-ghost btn-sm">Full Gallery ↗</a>
+                    <button type="button" class="modal-close" data-close-modal
+                        aria-label="Close VASHAYA gallery">×</button>
+                </div>
+            </div>
+
+            <div class="gallery-filter-bar" id="vashaya-tabs" role="tablist" aria-label="Photography categories">
+                <button type="button" class="choice-chip active" data-cat="nature" role="tab"
+                    aria-selected="true">Nature &amp; Botany</button>
+                <button type="button" class="choice-chip" data-cat="night" role="tab"
+                    aria-selected="false">Nocturnes &amp; Dusk</button>
+                <button type="button" class="choice-chip" data-cat="landscape" role="tab"
+                    aria-selected="false">Landscapes</button>
+                <button type="button" class="choice-chip" data-cat="eclectic" role="tab"
+                    aria-selected="false">Eclectic Studies</button>
+                <button type="button" class="choice-chip" data-cat="all" role="tab" aria-selected="false">Complete
+                    Archive</button>
+            </div>
+
+            <div class="modal-scroll-body">
+                <div class="vashaya-grid" id="vashaya-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 5: LIVE CERTIFICATES ARCHIVE (MATCHED TO V2 EDITORIAL DESIGN)
+         ======================================== -->
+    <div class="modal-overlay" id="modal-certs" role="dialog" aria-modal="true" aria-labelledby="certs-modal-title"
+        aria-hidden="true" inert>
+        <div class="modal-scrim" data-close-modal></div>
+        <div class="modal-panel modal-wide" tabindex="-1">
+            <div class="modal-header">
+                <div>
+                    <span class="mono modal-kicker">VERIFIED ARCHIVE · 31 DRIVE CREDENTIALS</span>
+                    <h3 id="certs-modal-title">Certificates &amp; Competition Honors</h3>
+                </div>
+                <div class="modal-header-actions">
+                    <a href="https://drive.google.com/drive/folders/1wFRH8H2lwrtnhro4XehpF6EbiDaY9jz7?usp=sharing"
+                        target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Drive ↗</a>
+                    <button type="button" class="modal-close" data-close-modal
+                        aria-label="Close certificates archive">×</button>
+                </div>
+            </div>
+
+            <div class="gallery-filter-bar" id="certs-filter-tabs" role="tablist" aria-label="Certificate categories">
+                <button type="button" class="choice-chip active" data-cert-cat="all" role="tab" aria-selected="true">All
+                    (31)</button>
+                <button type="button" class="choice-chip" data-cert-cat="ml" role="tab" aria-selected="false">ML &amp;
+                    AI</button>
+                <button type="button" class="choice-chip" data-cert-cat="java" role="tab" aria-selected="false">Java &amp;
+                    Python</button>
+                <button type="button" class="choice-chip" data-cert-cat="honors" role="tab"
+                    aria-selected="false">Competitions &amp; Honors</button>
+            </div>
+
+            <div class="modal-scroll-body">
+                <div class="certs-vault-grid" id="certs-vault-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         FULLSCREEN EVENT GALLERY OVERLAY (HIGHLIGHTS + PLACEHOLDERS)
+         ======================================== -->
+    <div class="event-view" id="eventView" role="dialog" aria-modal="true" aria-labelledby="ev-title"
+        aria-hidden="true" inert>
+        <div class="ev-head">
+            <div>
+                <span class="mono ev-kicker" id="ev-kicker"></span>
+                <h3 class="ev-title" id="ev-title"></h3>
+            </div>
+            <div class="ev-right">
+                <span class="mono ev-count" id="ev-count">01 / 04</span>
+                <button type="button" class="ev-close mono" id="evClose" aria-label="Close event gallery">CLOSE
+                    ×</button>
+            </div>
+        </div>
+
+        <div class="ev-stage">
+            <button type="button" class="ev-nav ev-prev" id="ev-prev" aria-label="Previous slide">←</button>
+            <div class="ev-slides" id="ev-slides"></div>
+            <button type="button" class="ev-nav ev-next" id="ev-next" aria-label="Next slide">→</button>
+        </div>
+
+        <div class="ev-foot">
+            <p class="ev-desc" id="ev-desc"></p>
+            <div class="ev-thumbs" id="ev-thumbs"></div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         LIGHTBOX (FOR VASHAYA PHOTOS)
+         ======================================== -->
+    <div class="lightbox" id="v2-lightbox" role="dialog" aria-modal="true" aria-label="Photography Lightbox"
+        aria-hidden="true" inert>
+        <div class="lightbox-scrim" id="lb-scrim"></div>
+        <div class="lightbox-stage" tabindex="-1">
+            <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous photograph">←</button>
+            <figure class="lb-figure">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt=""
+                    id="lb-img" />
+                <figcaption class="mono" id="lb-caption"></figcaption>
+            </figure>
+            <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next photograph">→</button>
+            <button type="button" class="lb-close mono" id="lb-close" aria-label="Close lightbox">Close ×</button>
+        </div>
+    </div>
+
+    <!-- Live toast notification -->
+    <div class="toast mono" id="v2-toast" role="status" aria-live="polite"></div>
+
+    <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+
+</html>

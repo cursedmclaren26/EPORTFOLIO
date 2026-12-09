@@ -1583,7 +1583,8 @@ button {
     background: #FACC15;
 }
 
-.project-card[data-card-tray="tray-system"]::before {
+.project-card[data-card-tray="tray-system"]::before,
+.project-card-v2::before {
     background: #10B981;
 }
 
@@ -1611,7 +1612,8 @@ button {
     border-color: #FACC15;
 }
 
-.project-card[data-card-tray="tray-system"]:hover {
+.project-card[data-card-tray="tray-system"]:hover,
+.project-card-v2:hover {
     border-color: #34D399;
 }
 
@@ -1644,7 +1646,8 @@ button {
     color: var(--text-amber);
 }
 
-.project-card[data-card-tray="tray-system"] .project-year {
+.project-card[data-card-tray="tray-system"] .project-year,
+.project-card-v2 .project-year {
     color: var(--text-emerald);
 }
 
@@ -1704,9 +1707,27 @@ button {
     font-weight: 800;
 }
 
+.project-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
 .badge-emerald {
     background: var(--bold-emerald);
     border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.badge-emerald-outline {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid #34D399;
+    color: #6EE7B7;
+}
+
+.badge-emerald-outline:hover {
+    background: rgba(16, 185, 129, 0.28);
     color: #ffffff;
 }
 
@@ -2331,6 +2352,11 @@ button {
 .tray-ext-blue {
     background: rgba(0, 82, 255, 0.35);
     border-color: #60A5FA;
+}
+
+.tray-ext-emerald {
+    background: rgba(4, 120, 87, 0.45);
+    border-color: #34D399;
 }
 
 .tray-close-btn {
